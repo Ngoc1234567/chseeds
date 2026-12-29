@@ -19,13 +19,18 @@ add_action('admin_enqueue_scripts', function ($hook) {
     wp_localize_script('mxc-admin', 'mxcMedia', ['title' => __('Chọn ảnh minh họa', 'mam-xanh-catalog'), 'button' => __('Dùng ảnh này', 'mam-xanh-catalog')]);
 });
 add_action('add_meta_boxes', function () {
-    add_meta_box('mxc-product', __('Thông tin hạt giống', 'mam-xanh-catalog'), 'mxc_product_box', 'seed_product', 'normal', 'high');
+    $product_title = mxc_has_acf_product_fields()
+        ? __('Thư viện ảnh sản phẩm', 'mam-xanh-catalog')
+        : __('Thông tin hạt giống', 'mam-xanh-catalog');
+    add_meta_box('mxc-product', $product_title, 'mxc_product_box', 'seed_product', 'normal', 'high');
     add_meta_box('mxc-slide', __('Nội dung banner', 'mam-xanh-catalog'), 'mxc_slide_box', 'seed_slide');
 });
 function mxc_product_box($post) {
     wp_nonce_field('mxc_product_save', 'mxc_product_nonce');
-    foreach (mxc_product_fields() as $key => $label) { echo '<p><label for="' . esc_attr($key) . '"><strong>' . esc_html($label) . '</strong></label><br><input class="widefat" id="' . esc_attr($key) . '" name="mxc_product[' . esc_attr($key) . ']" value="' . esc_attr(get_post_meta($post->ID, $key, true)) . '"></p>'; }
-    echo '<p><label><input type="checkbox" name="mxc_product[is_featured]" value="1" ' . checked(get_post_meta($post->ID, 'is_featured', true), true, false) . '> ' . esc_html__('Sản phẩm nổi bật', 'mam-xanh-catalog') . '</label></p><p>' . esc_html__('Thư viện ảnh', 'mam-xanh-catalog') . '</p>';
+    if (!mxc_has_acf_product_fields()) {
+        foreach (mxc_product_fields() as $key => $label) { echo '<p><label for="' . esc_attr($key) . '"><strong>' . esc_html($label) . '</strong></label><br><input class="widefat" id="' . esc_attr($key) . '" name="mxc_product[' . esc_attr($key) . ']" value="' . esc_attr(get_post_meta($post->ID, $key, true)) . '"></p>'; }
+        echo '<p><label><input type="checkbox" name="mxc_product[is_featured]" value="1" ' . checked(get_post_meta($post->ID, 'is_featured', true), true, false) . '> ' . esc_html__('Sản phẩm nổi bật', 'mam-xanh-catalog') . '</label></p>';
+    }
     mxc_media_field('mxc_product[gallery_ids]', get_post_meta($post->ID, 'gallery_ids', true), true);
 }
 function mxc_slide_box($post) {
@@ -38,9 +43,16 @@ function mxc_slide_box($post) {
 add_action('save_post_seed_product', function ($id) {
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE || wp_is_post_revision($id) || !current_user_can('edit_post', $id) || !isset($_POST['mxc_product_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['mxc_product_nonce'])), 'mxc_product_save')) { return; }
     $input = isset($_POST['mxc_product']) && is_array($_POST['mxc_product']) ? wp_unslash($_POST['mxc_product']) : [];
-    foreach (mxc_product_fields() as $key => $label) { update_post_meta($id, $key, sanitize_text_field(is_scalar($input[$key] ?? '') ? ($input[$key] ?? '') : '')); }
+    // The native uploader is always available. ACF owns the other inputs when present.
     update_post_meta($id, 'gallery_ids', mxc_attachment_ids($input['gallery_ids'] ?? []));
-    update_post_meta($id, 'is_featured', !empty($input['is_featured']) ? 1 : 0);
+    foreach (mxc_product_fields() as $key => $label) {
+        if (array_key_exists($key, $input) && is_scalar($input[$key])) {
+            update_post_meta($id, $key, sanitize_text_field($input[$key]));
+        }
+    }
+    if (array_key_exists('is_featured', $input) || !mxc_has_acf_product_fields()) {
+        update_post_meta($id, 'is_featured', !empty($input['is_featured']) ? 1 : 0);
+    }
 });
 add_action('save_post_seed_slide', function ($id) {
     if (defined('DOING_AUTOSAVE') && DOING_AUTOSAVE || wp_is_post_revision($id) || !current_user_can('edit_post', $id) || !isset($_POST['mxc_slide_nonce']) || !wp_verify_nonce(sanitize_text_field(wp_unslash($_POST['mxc_slide_nonce'])), 'mxc_slide_save')) { return; }

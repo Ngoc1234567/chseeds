@@ -1,13 +1,12 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
-if (!defined('WP_CLI') || !WP_CLI) { return; }
 /** Imports only missing demo records. Existing content, including previously imported content, is never overwritten. */
-class MXC_Demo_Command {
+class MXC_Demo_Importer {
     private array $images = [];
     private int $created = 0;
     private int $skipped = 0;
     private bool $dry = false;
-    private function fail_if_error($result) { if (is_wp_error($result)) { WP_CLI::error($result->get_error_message()); } return $result; }
+    private function fail_if_error($result) { if (is_wp_error($result)) { throw new RuntimeException($result->get_error_message()); } return $result; }
     private function existing($type, $slug) { return get_page_by_path($slug, OBJECT, $type); }
     private function image($filename, $alt) {
         if ($this->dry) { return 0; }
@@ -16,11 +15,11 @@ class MXC_Demo_Command {
         if ($existing) { return $this->images[$filename] = $existing[0]->ID; }
         require_once ABSPATH . 'wp-admin/includes/file.php'; require_once ABSPATH . 'wp-admin/includes/media.php'; require_once ABSPATH . 'wp-admin/includes/image.php';
         $source = MXC_PATH . 'data/images/' . basename($filename);
-        if (!is_file($source)) { WP_CLI::error('Missing bundled demo asset: ' . $filename); }
+        if (!is_file($source)) { throw new RuntimeException('Missing bundled demo asset: ' . $filename); }
         $temporary = wp_tempnam($filename);
-        if (!$temporary || !copy($source, $temporary)) { WP_CLI::error('Cannot prepare image: ' . $filename); }
+        if (!$temporary || !copy($source, $temporary)) { throw new RuntimeException('Cannot prepare image: ' . $filename); }
         $id = media_handle_sideload(['name' => basename($filename), 'tmp_name' => $temporary], 0, $alt);
-        if (is_wp_error($id)) { @unlink($temporary); WP_CLI::error($id->get_error_message()); }
+        if (is_wp_error($id)) { @unlink($temporary); throw new RuntimeException($id->get_error_message()); }
         update_post_meta($id, '_mxc_demo', 'v1'); update_post_meta($id, '_mxc_demo_asset', $filename); update_post_meta($id, '_wp_attachment_image_alt', $alt);
         return $this->images[$filename] = $id;
     }
@@ -32,49 +31,60 @@ class MXC_Demo_Command {
         update_post_meta($id, '_mxc_demo', 'v1');
         return [$id, true];
     }
-    /**
-     * Create a Vietnamese demo catalogue on a local/staging site.
-     *
-     * @subcommand import-demo
-     *
-     * ## OPTIONS
-     * [--dry-run]
-     * : Show missing/existing counts without writing any data.
-     * [--yes]
-     * : Confirm importing demo content.
-     *
-     * ## EXAMPLES
-     *     wp seed-catalog import-demo --dry-run
-     *     wp seed-catalog import-demo --yes
-     */
-    public function import_demo($args, $assoc) {
-        $this->dry = isset($assoc['dry-run']);
-        if (!$this->dry && wp_get_environment_type() === 'production') { WP_CLI::error('Demo import is disabled in production. Run on an explicitly configured local/staging copy.'); }
-        if (!$this->dry) { WP_CLI::confirm('Create demo data on this local/staging site? Existing records and site settings will be preserved.', $assoc); }
+    public function run(bool $dry = false): array {
+        $this->dry = $dry;
+        if (!$dry && wp_get_environment_type() === 'production') {
+            throw new RuntimeException(__('Chỉ có thể nhập dữ liệu mẫu trên môi trường local hoặc staging.', 'mam-xanh-catalog'));
+        }
+        if ($dry) {
+            return $this->import_records();
+        }
+
+        // Serialize imports from both the admin screen and WP-CLI for this site.
+        global $wpdb;
+        $lock = 'mxc_demo_' . md5(DB_NAME . ':' . $wpdb->prefix);
+        if ((int) $wpdb->get_var($wpdb->prepare('SELECT GET_LOCK(%s, 0)', $lock)) !== 1) {
+            throw new RuntimeException(__('Đang có lượt nhập khác. Hãy thử lại sau.', 'mam-xanh-catalog'));
+        }
+        try {
+            return $this->import_records();
+        } finally {
+            $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
+        }
+    }
+
+    private function import_records(): array {
         $data = json_decode(file_get_contents(MXC_PATH . 'data/demo-products.json'), true, 512, JSON_THROW_ON_ERROR);
-        if (count($data['products']) !== 55 || count($data['categories']) !== 6) { WP_CLI::error('Invalid fixture counts.'); }
+        if (count($data['products']) !== 55 || count($data['categories']) !== 6) { throw new RuntimeException('Invalid fixture counts.'); }
         $terms = [];
         foreach ($data['categories'] as $index => $category) {
             $term = get_term_by('slug', $category['slug'], 'seed_category');
             if ($term) { $terms[$category['slug']] = $term->term_id; $this->skipped++; continue; }
             $this->created++;
             if ($this->dry) { $terms[$category['slug']] = 0; continue; }
+            $image = $this->image($category['image'], 'DEMO — minh họa nhóm ' . $category['name']);
             $result = $this->fail_if_error(wp_insert_term($category['name'], 'seed_category', ['slug' => $category['slug'], 'description' => $category['description']]));
             $id = $result['term_id']; $terms[$category['slug']] = $id;
-            update_term_meta($id, '_mxc_demo', 'v1'); update_term_meta($id, 'display_order', $index + 1); update_term_meta($id, 'image_id', $this->image($category['image'], 'DEMO — minh họa nhóm ' . $category['name']));
+            update_term_meta($id, '_mxc_demo', 'v1'); update_term_meta($id, 'display_order', $index + 1); update_term_meta($id, 'image_id', $image);
         }
         foreach ($data['products'] as $index => $product) {
+            $image = !$this->dry && !$this->existing('seed_product', $product['slug'])
+                ? $this->image($product['image'], 'DEMO — ' . $product['title'] . ', minh họa nhóm cây')
+                : 0;
             [$id, $new] = $this->insert('seed_product', $product['slug'], $product['title'], '<!-- wp:paragraph --><p>Sản phẩm mẫu để tham khảo bố cục danh mục. Hình minh họa chung cho nhóm cây, không phải ảnh giống hoặc bao bì thực tế.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">Thông tin gieo trồng</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Cần bổ sung mùa vụ, điều kiện gieo trồng và hướng dẫn đã được xác thực cho từng giống trước khi xuất bản chính thức.</p><!-- /wp:paragraph -->', ['menu_order' => $index, 'post_excerpt' => 'Dữ liệu DEMO — tên cây phổ thông, chưa phải thông tin cung ứng chính thức.']);
             if (!$new || $this->dry) { continue; }
             $this->fail_if_error(wp_set_object_terms($id, [(int) $terms[$product['category']]], 'seed_category'));
             foreach (['product_price' => 'Liên hệ', 'minimum_order' => 'Liên hệ', 'product_sku' => $product['sku'], 'is_featured' => $index % 9 === 0 ? 1 : 0] as $key => $value) { update_post_meta($id, $key, $value); }
-            set_post_thumbnail($id, $this->image($product['image'], 'DEMO — ' . $product['title'] . ', minh họa nhóm cây'));
+            set_post_thumbnail($id, $image);
         }
         [$home, $new_home] = $this->insert('page', 'trang-chu', 'Trang chủ', '');
+        $about_image = !$this->dry && !$this->existing('page', 'gioi-thieu')
+            ? $this->image('about.jpg', 'DEMO — minh họa khu vườn Mầm Xanh')
+            : 0;
         [$about, $new_about] = $this->insert('page', 'gioi-thieu', 'Gieo một hạt nhỏ, nuôi một niềm vui', '<!-- wp:paragraph --><p>Mầm Xanh là thương hiệu giả lập cho bản demo website hạt giống. Chúng tôi lấy cảm hứng từ những khu vườn nhỏ, bữa cơm nhà và niềm vui khi nhìn một hạt giống nảy mầm.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">Một góc vườn cho riêng bạn</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Khám phá sáu nhóm: rau mầm, rau gia vị, rau ăn lá, rau ăn củ, rau ăn quả và hoa. Danh mục này sử dụng tên cây phổ thông và hình minh họa tự tạo.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">Cùng viết tiếp câu chuyện xanh</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Đây là nội dung mẫu. Chủ doanh nghiệp cần bổ sung câu chuyện, hình ảnh và dịch vụ đã xác thực trước khi đưa website vào sử dụng chính thức.</p><!-- /wp:paragraph -->');
         [$contact, $new_contact] = $this->insert('page', 'lien-he', 'Kết nối một mùa xanh', '<!-- wp:paragraph --><p>Bạn đang tìm hạt giống cho khu vườn của mình? Thông tin liên hệ chính thức sẽ được cập nhật sau khi xác nhận.</p><!-- /wp:paragraph -->');
         if (!$this->dry) {
-            if ($new_about) { update_post_meta($about, '_wp_page_template', 'page-about.php'); set_post_thumbnail($about, $this->image('about.jpg', 'DEMO — minh họa khu vườn Mầm Xanh')); }
+            if ($new_about) { update_post_meta($about, '_wp_page_template', 'page-about.php'); set_post_thumbnail($about, $about_image); }
             if ($new_contact) { update_post_meta($contact, '_wp_page_template', 'page-contact.php'); }
             // Configure the home only when the existing site has no front page selection.
             if (!get_option('page_on_front') && $new_home) { update_option('show_on_front', 'page'); update_option('page_on_front', $home); }
@@ -82,9 +92,13 @@ class MXC_Demo_Command {
         $slide_titles = ['Vườn xanh mỗi ngày', 'Khám phá hạt giống rau', 'Gieo trồng theo mùa'];
         $slide_texts = ['Bắt đầu từ một hạt giống nhỏ. Mang thiên nhiên đến gần hơn, từ góc ban công đến khu vườn của bạn.', 'Rau mầm, rau thơm và những mùa rau quen thuộc. Chọn cảm hứng xanh cho khu vườn của riêng mình.', 'Mỗi mùa là một khởi đầu mới. Tìm hiểu nhóm hạt giống phù hợp trước khi gieo trồng.'];
         foreach ($slide_titles as $i => $title) {
-            [$id, $new] = $this->insert('seed_slide', 'demo-banner-' . ($i + 1), $title, '<p>' . esc_html($slide_texts[$i]) . '</p>', ['menu_order' => $i]);
+            $slug = 'demo-banner-' . ($i + 1);
+            $image = !$this->dry && !$this->existing('seed_slide', $slug)
+                ? $this->image('hero-' . ($i + 1) . '.jpg', 'DEMO — minh họa vườn rau nguyên bản')
+                : 0;
+            [$id, $new] = $this->insert('seed_slide', $slug, $title, '<p>' . esc_html($slide_texts[$i]) . '</p>', ['menu_order' => $i]);
             if ($new && !$this->dry) {
-                set_post_thumbnail($id, $this->image('hero-' . ($i + 1) . '.jpg', 'DEMO — minh họa vườn rau nguyên bản'));
+                set_post_thumbnail($id, $image);
                 foreach (['cta_label' => 'Khám phá hạt giống', 'cta_url' => get_post_type_archive_link('seed_product'), 'eyebrow' => 'GIEO MẦM XANH · NUÔI DƯỠNG CUỘC SỐNG', 'enabled' => '1'] as $key => $value) { update_post_meta($id, $key, $value); }
             }
         }
@@ -122,7 +136,40 @@ class MXC_Demo_Command {
             }
             set_theme_mod('nav_menu_locations', $locations);
         }
-        WP_CLI::success(($this->dry ? 'DRY RUN — ' : '') . "Missing/created: {$this->created}; existing/skipped: {$this->skipped}. Existing content preserved. Assets/options/menus excluded from record counts.");
+        return ['created' => $this->created, 'skipped' => $this->skipped];
     }
 }
-WP_CLI::add_command('seed-catalog', 'MXC_Demo_Command');
+
+if (defined('WP_CLI') && WP_CLI) {
+    class MXC_Demo_Command {
+        /**
+         * Create a Vietnamese demo catalogue on a local/staging site.
+         *
+         * @subcommand import-demo
+         *
+         * ## OPTIONS
+         * [--dry-run]
+         * : Show missing/existing counts without writing any data.
+         * [--yes]
+         * : Confirm importing demo content.
+         *
+         * ## EXAMPLES
+         *     wp seed-catalog import-demo --dry-run
+         *     wp seed-catalog import-demo --yes
+         */
+        public function import_demo($args, $assoc) {
+            $dry = isset($assoc['dry-run']);
+            if (!$dry) {
+                WP_CLI::confirm('Create demo data on this local/staging site? Existing records and site settings will be preserved.', $assoc);
+            }
+            try {
+                $result = (new MXC_Demo_Importer())->run($dry);
+            } catch (RuntimeException | JsonException $error) {
+                WP_CLI::error($error->getMessage());
+                return;
+            }
+            WP_CLI::success(($dry ? 'DRY RUN — ' : '') . "Missing/created: {$result['created']}; existing/skipped: {$result['skipped']}. Existing content preserved. Assets/options/menus excluded from record counts.");
+        }
+    }
+    WP_CLI::add_command('seed-catalog', 'MXC_Demo_Command');
+}

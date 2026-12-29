@@ -5,8 +5,9 @@ Custom theme và plugin theo đặc tả `chseeds-wordpress.md`. Website giới 
 ## Source
 
 - WordPress core 7.2 ở thư mục gốc, gồm `wp-admin/`, `wp-includes/` và `wp-config-sample.php`.
-- `wp-content/themes/mam-xanh/`: theme, template, CSS/JS cục bộ; Gutenberg cho trang giới thiệu/liên hệ và nội dung sản phẩm.
-- `wp-content/plugins/mam-xanh-catalog/`: CPT `seed_product`, taxonomy `seed_category`, banner `seed_slide`, Settings API, meta boxes, Media Library và importer WP-CLI.
+- `wp-content/themes/mam-xanh/`: theme, template, CSS/JS cục bộ.
+- `wp-content/plugins/mam-xanh-catalog/`: loại nội dung hạt giống và banner, nhóm hạt giống, cài đặt, trường ACF, Media Library và công cụ nhập demo từ admin hoặc WP-CLI.
+- `wp-content/plugins/advanced-custom-fields/` và `wp-content/plugins/classic-editor/`: ACF bản miễn phí và Classic Editor từ WordPress.org.
 - `data/demo-products.json` trong plugin: 6 nhóm, 55 sản phẩm với SKU/slug xác định.
 - `data/images/`: 65 ảnh demo tự tạo. Mỗi ảnh sản phẩm ghi rõ DEMO, chỉ minh họa **nhóm cây**, không mô tả chính xác từng giống hoặc bao bì thật.
 - `scripts/create-demo-images.py`: tái tạo bộ ảnh (Python 3 + Pillow; chỉ cần khi muốn tái tạo, website không cần Python).
@@ -22,22 +23,22 @@ Trỏ document root của website vào thư mục chứa `index.php` của dự 
 wp config create --dbname=mam_xanh --dbuser=mam_xanh --dbhost=localhost --prompt=dbpass
 wp core install --url=https://example.test --title='Mầm Xanh' \
   --admin_user=mamxanh-admin --admin_email=admin@example.test --prompt=admin_password
-wp plugin activate mam-xanh-catalog
+wp plugin activate mam-xanh-catalog advanced-custom-fields classic-editor
 wp theme activate mam-xanh
 wp rewrite structure '/%postname%/'
 ```
 
-Trên bản local/staging, chạy lệnh import ở phần Demo để tạo trang, menu và nội dung mẫu. Nếu đã có site WordPress với dữ liệu cần giữ, cài riêng theme và plugin theo hướng dẫn bên dưới.
+Trên bản local/staging, vào **Hạt giống → Nhập dữ liệu mẫu** để tạo trang, menu và nội dung mẫu. Nếu đã có site WordPress với dữ liệu cần giữ, cài riêng theme và plugin theo hướng dẫn bên dưới.
 
 ## Cài vào WordPress có sẵn
 
 1. Backup trước khi thay đổi site đang có dữ liệu. Kiểm tra PHP, MySQL/MariaDB, HTTPS, thư viện GD và permalink.
 2. Copy hai thư mục `mam-xanh` và `mam-xanh-catalog` đến đúng `wp-content/themes/` và `wp-content/plugins/`. Không ghi đè theme/plugin khác.
-3. Bật plugin **Mầm Xanh Catalogue**, sau đó bật theme **Mầm Xanh**.
+3. Bật **Mầm Xanh Catalogue**, **Advanced Custom Fields** và **Classic Editor**, sau đó bật theme **Mầm Xanh**. Có thể cài ACF và Classic Editor từ danh mục plugin WordPress nếu đang chuyển riêng theme và plugin catalogue.
 4. Vào **Cài đặt → Đường dẫn tĩnh**, chọn dạng tên bài và lưu. Nếu dùng WP-CLI:
 
 ```bash
-wp plugin activate mam-xanh-catalog
+wp plugin activate mam-xanh-catalog advanced-custom-fields classic-editor
 wp theme activate mam-xanh
 wp rewrite structure '/%postname%/'
 wp rewrite flush
@@ -48,6 +49,8 @@ Bật plugin sẽ flush rewrite một lần. Không flush mỗi request. Plugin 
 ## Demo — chỉ local/staging
 
 Trên bản cài **mới, riêng để thử**, xác nhận môi trường là local/staging. Không thay `WP_ENVIRONMENT_TYPE` của production chỉ để vượt qua khóa importer.
+
+Mở **Hạt giống → Nhập dữ liệu mẫu** bằng tài khoản quản trị. Chọn **Xem trước** để đếm mục thiếu, rồi chọn **Nhập bộ mẫu** để lưu. Nếu dùng dòng lệnh, có thể thực hiện cùng thao tác bằng WP-CLI.
 
 ```bash
 # Chỉ trên bản local mới tạo:
@@ -84,13 +87,13 @@ Giá/đơn tối thiểu/cung ứng mặc định “Liên hệ”; không có �
 
 **Giao diện → Tùy biến**: logo và favicon qua nhận diện website. **Giao diện → Menu**: gán menu vào “Menu chính” và “Menu chân trang”; có dropdown danh mục.
 
-**Hạt giống**: tên, mô tả/Gutenberg, excerpt, ảnh đại diện, nhóm, giá hiển thị, đơn tối thiểu, cung ứng/giao hàng/thanh toán, SKU/quy cách, người phụ trách/số riêng, cờ nổi bật và gallery. Chọn ảnh bằng Media Library; không nhập URL ảnh bên ngoài vào gallery. Sản phẩm liên quan cùng nhóm, loại trừ sản phẩm hiện tại, tối đa 8.
+**Hạt giống → Thêm mới**: nhập tên và nội dung bằng Classic Editor, chọn **Nhóm hạt giống** và **Ảnh đại diện**, rồi điền giá, đơn tối thiểu, cung ứng, giao hàng, thanh toán, SKU, quy cách và thông tin phụ trách trong khung **Thông tin hạt giống** của ACF. Thêm ảnh phụ bằng **Thư viện ảnh sản phẩm** và bấm **Đăng**. Khi ACF tắt, các trường trở về khung mặc định của catalogue và dùng cùng dữ liệu đã lưu.
 
 **Hạt giống → Nhóm hạt giống**: sửa tên/mô tả, ảnh và thứ tự. Có thể tạo danh mục con; sidebar dùng accordion cho nhóm con.
 
 **Hạt giống → Banner trang chủ**: title/editor, ảnh desktop, ảnh mobile tùy chọn, CTA, nhãn nhỏ, thứ tự và bật/tắt. Publish để hiển thị. Slider tối đa 10 slide; demo có 3. Chỉ một slide thì không có controls/autoplay; không có slide thì có hero tối giản. Slider đổi khoảng 5,5 giây, hỗ trợ trước/sau, dots, pause, swipe, hover/focus pause và reduced motion.
 
-**Trang**: chỉnh Giới thiệu/Liên hệ bằng Gutenberg. Nếu tạo thủ công, chọn template tương ứng trong thuộc tính trang và đưa vào menu. Trang chủ tùy chỉnh bằng banner và thiết lập section; không lấy bố cục từ editor của trang Home.
+**Trang**: chỉnh Giới thiệu và Liên hệ trong WordPress Admin. Nếu tạo thủ công, chọn template tương ứng trong thuộc tính trang và đưa vào menu. Trang chủ lấy nội dung từ banner và thiết lập section.
 
 ## Đa ngôn ngữ
 
