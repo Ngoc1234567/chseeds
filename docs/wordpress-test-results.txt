@@ -1,0 +1,79 @@
+PASS: 55 published demo products
+PASS: Category count and attachment: rau-mam
+PASS: Category count and attachment: rau-gia-vi
+PASS: Category count and attachment: rau-an-la
+PASS: Category count and attachment: rau-an-cu
+PASS: Category count and attachment: rau-an-qua
+PASS: Category count and attachment: hat-giong-hoa
+PASS: Image, price, category: demo-06-08
+PASS: Image, price, category: demo-05-12
+PASS: Image, price, category: demo-06-01
+PASS: Image, price, category: demo-06-02
+PASS: Image, price, category: demo-06-03
+PASS: Image, price, category: demo-06-04
+PASS: Image, price, category: demo-06-05
+PASS: Image, price, category: demo-06-06
+PASS: Image, price, category: demo-06-07
+PASS: Image, price, category: demo-05-07
+PASS: Image, price, category: demo-04-03
+PASS: Image, price, category: demo-04-04
+PASS: Image, price, category: demo-04-05
+PASS: Image, price, category: demo-04-06
+PASS: Image, price, category: demo-04-07
+PASS: Image, price, category: demo-04-08
+PASS: Image, price, category: demo-05-01
+PASS: Image, price, category: demo-05-02
+PASS: Image, price, category: demo-05-03
+PASS: Image, price, category: demo-05-04
+PASS: Image, price, category: demo-05-05
+PASS: Image, price, category: demo-05-06
+PASS: Image, price, category: demo-05-08
+PASS: Image, price, category: demo-05-09
+PASS: Image, price, category: demo-05-10
+PASS: Image, price, category: demo-05-11
+PASS: Image, price, category: demo-04-01
+PASS: Image, price, category: demo-04-02
+PASS: Image, price, category: demo-03-12
+PASS: Image, price, category: demo-02-07
+PASS: Image, price, category: demo-02-08
+PASS: Image, price, category: demo-02-09
+PASS: Image, price, category: demo-03-01
+PASS: Image, price, category: demo-03-02
+PASS: Image, price, category: demo-03-03
+PASS: Image, price, category: demo-03-04
+PASS: Image, price, category: demo-03-06
+PASS: Image, price, category: demo-03-07
+PASS: Image, price, category: demo-03-08
+PASS: Image, price, category: demo-03-09
+PASS: Image, price, category: demo-03-10
+PASS: Image, price, category: demo-03-11
+PASS: Image, price, category: demo-03-05
+PASS: Image, price, category: demo-01-02
+PASS: Image, price, category: demo-01-03
+PASS: Image, price, category: demo-01-04
+PASS: Image, price, category: demo-01-05
+PASS: Image, price, category: demo-01-06
+PASS: Image, price, category: demo-02-01
+PASS: Image, price, category: demo-02-02
+PASS: Image, price, category: demo-02-03
+PASS: Image, price, category: demo-02-04
+PASS: Image, price, category: demo-02-05
+PASS: Image, price, category: demo-02-06
+PASS: Image, price, category: demo-01-01
+PASS: Three published slides
+PASS: Static home configured
+PASS: Native primary and footer menus configured
+PASS: Allowed Google Maps embed
+PASS: Reject unsafe map URL
+PASS: Reject unsafe map URL
+PASS: Reject unsafe map URL
+PASS: Reject unsafe map URL
+PASS: Gallery accepts only image attachment IDs
+PASS: Settings sanitation, URL validation and limits
+PASS: Unauthenticated metadata write rejected
+PASS: Admin metadata write without nonce rejected
+PASS: Invalid nonce rejected
+PASS: Authorized nonce write sanitizes metadata
+PASS: Featured products sorted first
+PASS: Related query excludes current product
+Success: 78 integration checks passed.

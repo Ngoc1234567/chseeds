@@ -1,0 +1,1 @@
+Plugin UI uses text domain `mam-xanh-catalog`. Add reviewed gettext files here (for example `mam-xanh-catalog-en_US.po` / `mam-xanh-catalog-en_US.mo`) or use WordPress language packs. Content translation requires a configured multilingual plugin and reviewed product text.

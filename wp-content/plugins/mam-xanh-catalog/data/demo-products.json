@@ -1,0 +1,427 @@
+{
+  "categories": [
+    {
+      "name": "Rau mầm",
+      "slug": "rau-mam",
+      "description": "Những mầm xanh nhỏ cho góc vườn mỗi ngày.",
+      "image": "category-rau-mam.png"
+    },
+    {
+      "name": "Rau gia vị",
+      "slug": "rau-gia-vi",
+      "description": "Gieo một chút hương thơm cho bữa cơm nhà.",
+      "image": "category-rau-gia-vi.png"
+    },
+    {
+      "name": "Rau ăn lá",
+      "slug": "rau-an-la",
+      "description": "Một khu vườn xanh từ những loại rau quen thuộc.",
+      "image": "category-rau-an-la.png"
+    },
+    {
+      "name": "Rau ăn củ",
+      "slug": "rau-an-cu",
+      "description": "Khám phá những sắc màu ẩn mình trong đất.",
+      "image": "category-rau-an-cu.png"
+    },
+    {
+      "name": "Rau ăn quả",
+      "slug": "rau-an-qua",
+      "description": "Nuôi niềm vui qua từng mùa cây ra trái.",
+      "image": "category-rau-an-qua.png"
+    },
+    {
+      "name": "Hạt giống hoa",
+      "slug": "hat-giong-hoa",
+      "description": "Gieo những sắc hoa, làm dịu một ngày bận rộn.",
+      "image": "category-hat-giong-hoa.png"
+    }
+  ],
+  "products": [
+    {
+      "title": "Hạt giống rau mầm rau muống",
+      "slug": "demo-01-01",
+      "sku": "DEMO-01-01",
+      "category": "rau-mam",
+      "image": "demo-01-01.png"
+    },
+    {
+      "title": "Hạt giống rau mầm củ cải trắng",
+      "slug": "demo-01-02",
+      "sku": "DEMO-01-02",
+      "category": "rau-mam",
+      "image": "demo-01-02.png"
+    },
+    {
+      "title": "Hạt giống rau mầm đậu Hà Lan",
+      "slug": "demo-01-03",
+      "sku": "DEMO-01-03",
+      "category": "rau-mam",
+      "image": "demo-01-03.png"
+    },
+    {
+      "title": "Hạt giống rau mầm cải ngọt",
+      "slug": "demo-01-04",
+      "sku": "DEMO-01-04",
+      "category": "rau-mam",
+      "image": "demo-01-04.png"
+    },
+    {
+      "title": "Hạt giống rau mầm củ cải đỏ",
+      "slug": "demo-01-05",
+      "sku": "DEMO-01-05",
+      "category": "rau-mam",
+      "image": "demo-01-05.png"
+    },
+    {
+      "title": "Hạt giống rau mầm hướng dương",
+      "slug": "demo-01-06",
+      "sku": "DEMO-01-06",
+      "category": "rau-mam",
+      "image": "demo-01-06.png"
+    },
+    {
+      "title": "Hạt giống húng quế",
+      "slug": "demo-02-01",
+      "sku": "DEMO-02-01",
+      "category": "rau-gia-vi",
+      "image": "demo-02-01.png"
+    },
+    {
+      "title": "Hạt giống rau mùi",
+      "slug": "demo-02-02",
+      "sku": "DEMO-02-02",
+      "category": "rau-gia-vi",
+      "image": "demo-02-02.png"
+    },
+    {
+      "title": "Hạt giống thì là",
+      "slug": "demo-02-03",
+      "sku": "DEMO-02-03",
+      "category": "rau-gia-vi",
+      "image": "demo-02-03.png"
+    },
+    {
+      "title": "Hạt giống tía tô",
+      "slug": "demo-02-04",
+      "sku": "DEMO-02-04",
+      "category": "rau-gia-vi",
+      "image": "demo-02-04.png"
+    },
+    {
+      "title": "Hạt giống hành lá",
+      "slug": "demo-02-05",
+      "sku": "DEMO-02-05",
+      "category": "rau-gia-vi",
+      "image": "demo-02-05.png"
+    },
+    {
+      "title": "Hạt giống hẹ",
+      "slug": "demo-02-06",
+      "sku": "DEMO-02-06",
+      "category": "rau-gia-vi",
+      "image": "demo-02-06.png"
+    },
+    {
+      "title": "Hạt giống kinh giới",
+      "slug": "demo-02-07",
+      "sku": "DEMO-02-07",
+      "category": "rau-gia-vi",
+      "image": "demo-02-07.png"
+    },
+    {
+      "title": "Hạt giống bạc hà",
+      "slug": "demo-02-08",
+      "sku": "DEMO-02-08",
+      "category": "rau-gia-vi",
+      "image": "demo-02-08.png"
+    },
+    {
+      "title": "Hạt giống cần tây",
+      "slug": "demo-02-09",
+      "sku": "DEMO-02-09",
+      "category": "rau-gia-vi",
+      "image": "demo-02-09.png"
+    },
+    {
+      "title": "Hạt giống cải xanh",
+      "slug": "demo-03-01",
+      "sku": "DEMO-03-01",
+      "category": "rau-an-la",
+      "image": "demo-03-01.png"
+    },
+    {
+      "title": "Hạt giống cải ngọt",
+      "slug": "demo-03-02",
+      "sku": "DEMO-03-02",
+      "category": "rau-an-la",
+      "image": "demo-03-02.png"
+    },
+    {
+      "title": "Hạt giống cải thìa",
+      "slug": "demo-03-03",
+      "sku": "DEMO-03-03",
+      "category": "rau-an-la",
+      "image": "demo-03-03.png"
+    },
+    {
+      "title": "Hạt giống cải bó xôi",
+      "slug": "demo-03-04",
+      "sku": "DEMO-03-04",
+      "category": "rau-an-la",
+      "image": "demo-03-04.png"
+    },
+    {
+      "title": "Hạt giống xà lách xanh",
+      "slug": "demo-03-05",
+      "sku": "DEMO-03-05",
+      "category": "rau-an-la",
+      "image": "demo-03-05.png"
+    },
+    {
+      "title": "Hạt giống xà lách tím",
+      "slug": "demo-03-06",
+      "sku": "DEMO-03-06",
+      "category": "rau-an-la",
+      "image": "demo-03-06.png"
+    },
+    {
+      "title": "Hạt giống rau dền đỏ",
+      "slug": "demo-03-07",
+      "sku": "DEMO-03-07",
+      "category": "rau-an-la",
+      "image": "demo-03-07.png"
+    },
+    {
+      "title": "Hạt giống rau dền xanh",
+      "slug": "demo-03-08",
+      "sku": "DEMO-03-08",
+      "category": "rau-an-la",
+      "image": "demo-03-08.png"
+    },
+    {
+      "title": "Hạt giống mồng tơi",
+      "slug": "demo-03-09",
+      "sku": "DEMO-03-09",
+      "category": "rau-an-la",
+      "image": "demo-03-09.png"
+    },
+    {
+      "title": "Hạt giống cải xoăn",
+      "slug": "demo-03-10",
+      "sku": "DEMO-03-10",
+      "category": "rau-an-la",
+      "image": "demo-03-10.png"
+    },
+    {
+      "title": "Hạt giống cải cúc",
+      "slug": "demo-03-11",
+      "sku": "DEMO-03-11",
+      "category": "rau-an-la",
+      "image": "demo-03-11.png"
+    },
+    {
+      "title": "Hạt giống cải bẹ trắng",
+      "slug": "demo-03-12",
+      "sku": "DEMO-03-12",
+      "category": "rau-an-la",
+      "image": "demo-03-12.png"
+    },
+    {
+      "title": "Hạt giống cà rốt",
+      "slug": "demo-04-01",
+      "sku": "DEMO-04-01",
+      "category": "rau-an-cu",
+      "image": "demo-04-01.png"
+    },
+    {
+      "title": "Hạt giống củ cải trắng",
+      "slug": "demo-04-02",
+      "sku": "DEMO-04-02",
+      "category": "rau-an-cu",
+      "image": "demo-04-02.png"
+    },
+    {
+      "title": "Hạt giống củ cải đỏ",
+      "slug": "demo-04-03",
+      "sku": "DEMO-04-03",
+      "category": "rau-an-cu",
+      "image": "demo-04-03.png"
+    },
+    {
+      "title": "Hạt giống củ dền",
+      "slug": "demo-04-04",
+      "sku": "DEMO-04-04",
+      "category": "rau-an-cu",
+      "image": "demo-04-04.png"
+    },
+    {
+      "title": "Hạt giống su hào",
+      "slug": "demo-04-05",
+      "sku": "DEMO-04-05",
+      "category": "rau-an-cu",
+      "image": "demo-04-05.png"
+    },
+    {
+      "title": "Hạt giống củ cải tím",
+      "slug": "demo-04-06",
+      "sku": "DEMO-04-06",
+      "category": "rau-an-cu",
+      "image": "demo-04-06.png"
+    },
+    {
+      "title": "Hạt giống hành củ",
+      "slug": "demo-04-07",
+      "sku": "DEMO-04-07",
+      "category": "rau-an-cu",
+      "image": "demo-04-07.png"
+    },
+    {
+      "title": "Hạt giống củ cải tròn",
+      "slug": "demo-04-08",
+      "sku": "DEMO-04-08",
+      "category": "rau-an-cu",
+      "image": "demo-04-08.png"
+    },
+    {
+      "title": "Hạt giống cà chua bi",
+      "slug": "demo-05-01",
+      "sku": "DEMO-05-01",
+      "category": "rau-an-qua",
+      "image": "demo-05-01.png"
+    },
+    {
+      "title": "Hạt giống cà chua đỏ",
+      "slug": "demo-05-02",
+      "sku": "DEMO-05-02",
+      "category": "rau-an-qua",
+      "image": "demo-05-02.png"
+    },
+    {
+      "title": "Hạt giống dưa leo",
+      "slug": "demo-05-03",
+      "sku": "DEMO-05-03",
+      "category": "rau-an-qua",
+      "image": "demo-05-03.png"
+    },
+    {
+      "title": "Hạt giống bí đỏ",
+      "slug": "demo-05-04",
+      "sku": "DEMO-05-04",
+      "category": "rau-an-qua",
+      "image": "demo-05-04.png"
+    },
+    {
+      "title": "Hạt giống bí xanh",
+      "slug": "demo-05-05",
+      "sku": "DEMO-05-05",
+      "category": "rau-an-qua",
+      "image": "demo-05-05.png"
+    },
+    {
+      "title": "Hạt giống mướp hương",
+      "slug": "demo-05-06",
+      "sku": "DEMO-05-06",
+      "category": "rau-an-qua",
+      "image": "demo-05-06.png"
+    },
+    {
+      "title": "Hạt giống khổ qua",
+      "slug": "demo-05-07",
+      "sku": "DEMO-05-07",
+      "category": "rau-an-qua",
+      "image": "demo-05-07.png"
+    },
+    {
+      "title": "Hạt giống cà tím",
+      "slug": "demo-05-08",
+      "sku": "DEMO-05-08",
+      "category": "rau-an-qua",
+      "image": "demo-05-08.png"
+    },
+    {
+      "title": "Hạt giống đậu đũa",
+      "slug": "demo-05-09",
+      "sku": "DEMO-05-09",
+      "category": "rau-an-qua",
+      "image": "demo-05-09.png"
+    },
+    {
+      "title": "Hạt giống đậu bắp",
+      "slug": "demo-05-10",
+      "sku": "DEMO-05-10",
+      "category": "rau-an-qua",
+      "image": "demo-05-10.png"
+    },
+    {
+      "title": "Hạt giống ớt ngọt",
+      "slug": "demo-05-11",
+      "sku": "DEMO-05-11",
+      "category": "rau-an-qua",
+      "image": "demo-05-11.png"
+    },
+    {
+      "title": "Hạt giống dưa lưới",
+      "slug": "demo-05-12",
+      "sku": "DEMO-05-12",
+      "category": "rau-an-qua",
+      "image": "demo-05-12.png"
+    },
+    {
+      "title": "Hạt giống cúc vàng",
+      "slug": "demo-06-01",
+      "sku": "DEMO-06-01",
+      "category": "hat-giong-hoa",
+      "image": "demo-06-01.png"
+    },
+    {
+      "title": "Hạt giống hướng dương",
+      "slug": "demo-06-02",
+      "sku": "DEMO-06-02",
+      "category": "hat-giong-hoa",
+      "image": "demo-06-02.png"
+    },
+    {
+      "title": "Hạt giống đồng tiền",
+      "slug": "demo-06-03",
+      "sku": "DEMO-06-03",
+      "category": "hat-giong-hoa",
+      "image": "demo-06-03.png"
+    },
+    {
+      "title": "Hạt giống vạn thọ",
+      "slug": "demo-06-04",
+      "sku": "DEMO-06-04",
+      "category": "hat-giong-hoa",
+      "image": "demo-06-04.png"
+    },
+    {
+      "title": "Hạt giống cánh bướm",
+      "slug": "demo-06-05",
+      "sku": "DEMO-06-05",
+      "category": "hat-giong-hoa",
+      "image": "demo-06-05.png"
+    },
+    {
+      "title": "Hạt giống mào gà",
+      "slug": "demo-06-06",
+      "sku": "DEMO-06-06",
+      "category": "hat-giong-hoa",
+      "image": "demo-06-06.png"
+    },
+    {
+      "title": "Hạt giống dạ yến thảo",
+      "slug": "demo-06-07",
+      "sku": "DEMO-06-07",
+      "category": "hat-giong-hoa",
+      "image": "demo-06-07.png"
+    },
+    {
+      "title": "Hạt giống cúc họa mi",
+      "slug": "demo-06-08",
+      "sku": "DEMO-06-08",
+      "category": "hat-giong-hoa",
+      "image": "demo-06-08.png"
+    }
+  ]
+}

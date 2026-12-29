@@ -1,0 +1,1 @@
+Theme UI uses text domain `mam-xanh`. Add reviewed gettext translations here (for example `en_US.po` / `en_US.mo`), or use WordPress language packs. Settings strings are registered separately with Polylang. No automatic English translation is bundled.

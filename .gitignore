@@ -1,0 +1,13 @@
+.local/
+.env
+wp-config.php
+*.log
+.DS_Store
+node_modules/
+/wp-content/uploads/
+/wp-content/cache/
+/wp-content/upgrade/
+/wp-content/upgrade-temp-backup/
+/wp-content/languages/
+/.htaccess
+/.user.ini

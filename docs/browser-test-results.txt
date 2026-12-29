@@ -1,0 +1,93 @@
+PASS: Six homepage categories
+PASS: Six homepage product sections
+PASS: One homepage H1
+PASS: Three hero slides
+PASS: Slider next control
+PASS: Slider previous control
+PASS: Search dialog focuses search input
+PASS: Escape closes search
+PASS: Homepage no horizontal overflow at 1440px
+PASS: Hero image loaded at 1440px
+PASS: Homepage no horizontal overflow at 1024px
+PASS: Hero image loaded at 1024px
+PASS: Homepage no horizontal overflow at 768px
+PASS: Hero image loaded at 768px
+PASS: Homepage no horizontal overflow at 390px
+PASS: Hero image loaded at 390px
+PASS: Homepage no horizontal overflow at 320px
+PASS: Hero image loaded at 320px
+PASS: Mobile menu opens
+PASS: Mobile submenu opens
+PASS: /hat-giong/ no overflow at 1440px
+PASS: /hat-giong/ has one H1
+PASS: /hat-giong/ no overflow at 1024px
+PASS: /hat-giong/ has one H1
+PASS: /hat-giong/ no overflow at 768px
+PASS: /hat-giong/ has one H1
+PASS: /hat-giong/ no overflow at 390px
+PASS: /hat-giong/ has one H1
+PASS: /hat-giong/ no overflow at 320px
+PASS: /hat-giong/ has one H1
+PASS: /danh-muc/rau-mam/ no overflow at 1440px
+PASS: /danh-muc/rau-mam/ has one H1
+PASS: /danh-muc/rau-mam/ no overflow at 1024px
+PASS: /danh-muc/rau-mam/ has one H1
+PASS: /danh-muc/rau-mam/ no overflow at 768px
+PASS: /danh-muc/rau-mam/ has one H1
+PASS: /danh-muc/rau-mam/ no overflow at 390px
+PASS: /danh-muc/rau-mam/ has one H1
+PASS: /danh-muc/rau-mam/ no overflow at 320px
+PASS: /danh-muc/rau-mam/ has one H1
+PASS: /hat-giong/demo-01-01/ no overflow at 1440px
+PASS: /hat-giong/demo-01-01/ has one H1
+PASS: /hat-giong/demo-01-01/ no overflow at 1024px
+PASS: /hat-giong/demo-01-01/ has one H1
+PASS: /hat-giong/demo-01-01/ no overflow at 768px
+PASS: /hat-giong/demo-01-01/ has one H1
+PASS: /hat-giong/demo-01-01/ no overflow at 390px
+PASS: /hat-giong/demo-01-01/ has one H1
+PASS: /hat-giong/demo-01-01/ no overflow at 320px
+PASS: /hat-giong/demo-01-01/ has one H1
+PASS: /gioi-thieu/ no overflow at 1440px
+PASS: /gioi-thieu/ has one H1
+PASS: /gioi-thieu/ no overflow at 1024px
+PASS: /gioi-thieu/ has one H1
+PASS: /gioi-thieu/ no overflow at 768px
+PASS: /gioi-thieu/ has one H1
+PASS: /gioi-thieu/ no overflow at 390px
+PASS: /gioi-thieu/ has one H1
+PASS: /gioi-thieu/ no overflow at 320px
+PASS: /gioi-thieu/ has one H1
+PASS: /lien-he/ no overflow at 1440px
+PASS: /lien-he/ has one H1
+PASS: /lien-he/ no overflow at 1024px
+PASS: /lien-he/ has one H1
+PASS: /lien-he/ no overflow at 768px
+PASS: /lien-he/ has one H1
+PASS: /lien-he/ no overflow at 390px
+PASS: /lien-he/ has one H1
+PASS: /lien-he/ no overflow at 320px
+PASS: /lien-he/ has one H1
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product no overflow at 1440px
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product has one H1
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product no overflow at 1024px
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product has one H1
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product no overflow at 768px
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product has one H1
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product no overflow at 390px
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product has one H1
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product no overflow at 320px
+PASS: /?s=c%E1%BA%A3i&post_type=seed_product has one H1
+PASS: Archive has 12 products
+PASS: Archive has pagination
+PASS: Second archive page has 12 products
+PASS: Taxonomy contains six matching products
+PASS: Mobile filter opens
+PASS: Escape closes filter
+PASS: Empty search state
+PASS: Search query escaped
+PASS: Related cards exclude current product
+PASS: Product image dialog opens
+PASS: No invented contact or map
+PASS: No browser exceptions or failed requests: []
+Screenshots: /tmp/mam-xanh-tools/screenshots

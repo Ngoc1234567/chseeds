@@ -1,0 +1,2 @@
+<?php if (!defined('ABSPATH')) { exit; } ?>
+<section class="catalog-intro section"><div class="container"><span class="eyebrow"><?php echo esc_html(mx_setting('tagline', __('Gieo mầm xanh, nuôi dưỡng cuộc sống', 'mam-xanh'))); ?></span><h1><?php echo esc_html(mx_setting('brand', get_bloginfo('name'))); ?></h1><?php if (post_type_exists('seed_product')) : ?><a class="button" href="<?php echo esc_url(mx_archive_url()); ?>"><?php esc_html_e('Khám phá hạt giống', 'mam-xanh'); ?></a><?php endif; ?></div></section>
