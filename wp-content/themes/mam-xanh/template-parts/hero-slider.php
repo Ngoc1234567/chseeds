@@ -1,8 +1,8 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
-if (!post_type_exists('seed_slide')) { get_template_part('template-parts/hero-fallback'); return; }
+if (!post_type_exists('seed_slide')) { get_template_part('template-parts/hero-fallback', null, $args); return; }
 $slides = new WP_Query(['post_type' => 'seed_slide', 'post_status' => 'publish', 'posts_per_page' => 10, 'orderby' => ['menu_order' => 'ASC', 'ID' => 'ASC'], 'no_found_rows' => true, 'meta_query' => ['relation' => 'OR', ['key' => 'enabled', 'compare' => 'NOT EXISTS'], ['key' => 'enabled', 'value' => '1']]]);
-if (!$slides->have_posts()) { get_template_part('template-parts/hero-fallback'); return; }
+if (!$slides->have_posts()) { get_template_part('template-parts/hero-fallback', null, $args); return; }
 $count = $slides->post_count;
 ?><section class="hero" aria-roledescription="<?php esc_attr_e('Trình chiếu', 'mam-xanh'); ?>" aria-label="<?php esc_attr_e('Cảm hứng gieo trồng', 'mam-xanh'); ?>" data-slider><div class="hero-slides"><?php $index = 0; while ($slides->have_posts()) : $slides->the_post(); $mobile = get_post_meta(get_the_ID(), 'mobile_image', true); ?>
 <div class="hero-slide" data-slide <?php if ($index > 0) { echo 'hidden'; } ?> role="group" aria-roledescription="<?php esc_attr_e('Trang chiếu', 'mam-xanh'); ?>" aria-label="<?php echo esc_attr(sprintf(__('%1$d trên %2$d', 'mam-xanh'), $index + 1, $count)); ?>">

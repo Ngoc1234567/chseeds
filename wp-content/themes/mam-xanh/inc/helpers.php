@@ -1,6 +1,25 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 function mx_setting($key, $default = '') { return function_exists('mxc_setting') ? mxc_setting($key, $default) : $default; }
+function mx_page_value($page_id, $key, $default = '') {
+    // Read the saved ACF values directly so existing edits still render if ACF is disabled.
+    $value = $page_id ? get_post_meta($page_id, 'mxc_page_' . $key, true) : '';
+    return is_scalar($value) && $value !== '' ? $value : $default;
+}
+function mx_site_copy_page_id() {
+    $page_id = (int) get_option('page_on_front');
+    if (!$page_id || get_option('show_on_front') !== 'page') { return 0; }
+    $page = get_post($page_id);
+    return $page && $page->post_type === 'page' && $page->post_status === 'publish' && $page->post_password === '' ? $page->ID : 0;
+}
+function mx_page_content($page_id) {
+    $body = !post_password_required($page_id) ? mx_page_value($page_id, 'body') : '';
+    if ($body !== '') {
+        echo wp_kses_post(apply_filters('the_content', $body));
+    } else {
+        the_content();
+    }
+}
 function mx_icon($name, $class = '') {
     $paths = [
         'leaf' => '<path d="M20 4C10 2 3 7 5 15c7 5 14-1 15-11Z"/><path d="m4 21 11-11M9 16l-1-5m5 1 4 1"/>',
