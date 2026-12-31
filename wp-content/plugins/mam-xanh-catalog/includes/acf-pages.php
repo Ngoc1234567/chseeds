@@ -41,7 +41,9 @@ add_action('acf/init', function () {
         ]),
     ], 'post_type', 'page');
 
-    $register('home', __('Các khối Trang chủ', 'mam-xanh-catalog'), [
+    $register('home', __('Trang chủ · Nội dung các khối', 'mam-xanh-catalog'), [
+        $field('home_header_tab', __('Đầu trang', 'mam-xanh-catalog'), 'tab'),
+        $field('home_header_contact_label', __('Chữ nút liên hệ trên menu', 'mam-xanh-catalog')),
         $field('home_catalog_tab', __('Danh mục', 'mam-xanh-catalog'), 'tab'),
         $field('home_hide_categories', __('Ẩn lưới nhóm hạt giống', 'mam-xanh-catalog'), 'true_false'),
         $field('home_category_eyebrow', __('Nhãn khối nhóm hạt giống', 'mam-xanh-catalog')),
@@ -53,7 +55,7 @@ add_action('acf/init', function () {
         $field('home_hide_banner', __('Ẩn banner ngang', 'mam-xanh-catalog'), 'true_false'),
         $field('home_banner_eyebrow', __('Nhãn banner ngang', 'mam-xanh-catalog')),
         $field('home_banner_title', __('Tiêu đề banner ngang', 'mam-xanh-catalog'), 'text', [
-            'instructions' => __('Các ô banner để trống sẽ dùng dữ liệu trong Cài đặt → Website hạt giống.', 'mam-xanh-catalog'),
+            'instructions' => __('Chỉnh nội dung banner ngang tại đây; bật Ẩn banner ngang nếu không muốn hiển thị.', 'mam-xanh-catalog'),
         ]),
         $field('home_banner_text', __('Mô tả banner ngang', 'mam-xanh-catalog'), 'textarea'),
         $field('home_banner_image', __('Ảnh banner ngang', 'mam-xanh-catalog'), 'image'),
@@ -63,13 +65,15 @@ add_action('acf/init', function () {
         $field('home_hide_about', __('Ẩn khối giới thiệu ngắn', 'mam-xanh-catalog'), 'true_false'),
         $field('home_about_eyebrow', __('Nhãn khối giới thiệu ngắn', 'mam-xanh-catalog')),
         $field('home_about_title', __('Tiêu đề giới thiệu ngắn', 'mam-xanh-catalog'), 'text', [
-            'instructions' => __('Tiêu đề, mô tả và ảnh để trống sẽ dùng dữ liệu trong Cài đặt → Website hạt giống.', 'mam-xanh-catalog'),
+            'instructions' => __('Nội dung khối Về C.H Việt Nam trên trang chủ.', 'mam-xanh-catalog'),
         ]),
-        $field('home_about_text', __('Mô tả giới thiệu ngắn', 'mam-xanh-catalog'), 'textarea'),
+        $field('home_about_text', __('Nội dung giới thiệu', 'mam-xanh-catalog'), 'wysiwyg'),
         $field('home_about_image', __('Ảnh giới thiệu ngắn', 'mam-xanh-catalog'), 'image'),
-        $field('home_about_stamp', __('Chữ trên dấu minh họa', 'mam-xanh-catalog')),
-        $field('home_about_label', __('Chữ nút tìm hiểu thêm', 'mam-xanh-catalog')),
-        $field('home_about_url', __('URL nút tìm hiểu thêm', 'mam-xanh-catalog'), 'url'),
+        $field('home_footer_tab', __('Chân trang và dịch vụ', 'mam-xanh-catalog'), 'tab'),
+        $field('home_footer_note', __('Câu chú thích chân trang', 'mam-xanh-catalog')),
+        $field('home_footer_explore_title', __('Tiêu đề cột menu chân trang', 'mam-xanh-catalog')),
+        $field('home_footer_catalog_title', __('Tiêu đề cột hạt giống', 'mam-xanh-catalog')),
+        $field('home_footer_contact_title', __('Tiêu đề cột liên hệ', 'mam-xanh-catalog')),
         $field('home_hide_benefits', __('Ẩn khối giá trị dịch vụ trên Trang chủ', 'mam-xanh-catalog'), 'true_false'),
     ], 'page_type', 'front_page');
 
@@ -87,7 +91,7 @@ add_action('acf/init', function () {
     $register('contact', __('Các khối Liên hệ', 'mam-xanh-catalog'), [
         $field('contact_heading', __('Tiêu đề khối thông tin liên hệ', 'mam-xanh-catalog')),
         $field('contact_name', __('Người liên hệ', 'mam-xanh-catalog'), 'text', [
-            'instructions' => __('Thông tin liên hệ và URL bản đồ để trống sẽ dùng dữ liệu chung trong Cài đặt → Website hạt giống.', 'mam-xanh-catalog'),
+            'instructions' => __('Thông tin liên hệ và URL bản đồ để trống sẽ dùng dữ liệu chung tại Trang → Trang chủ.', 'mam-xanh-catalog'),
         ]),
         $field('contact_address', __('Địa chỉ', 'mam-xanh-catalog')),
         $field('contact_hotline', __('Hotline', 'mam-xanh-catalog')),

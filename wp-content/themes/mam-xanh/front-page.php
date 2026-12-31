@@ -22,9 +22,11 @@ get_header();
     <?php if ($terms && !mx_page_value($page_id, 'home_hide_categories')) : ?>
         <section class="section category-section"><div class="container">
             <div class="section-heading"><div>
-                <span class="eyebrow"><?php echo esc_html(mx_page_value($page_id, 'home_category_eyebrow', __('GIEO ĐIỀU BẠN YÊU', 'mam-xanh'))); ?></span>
-                <h2><?php echo esc_html(mx_page_value($page_id, 'home_category_title', __('Khu vườn của bạn bắt đầu từ đây', 'mam-xanh'))); ?></h2>
-            </div><p><?php echo esc_html(mx_page_value($page_id, 'home_category_text', __('Tìm hạt giống cho từng góc vườn, từng mùa xanh.', 'mam-xanh'))); ?></p></div>
+                <?php $category_eyebrow = mx_page_value($page_id, 'home_category_eyebrow'); ?>
+                <?php if ($category_eyebrow !== '') : ?><span class="eyebrow"><?php echo esc_html($category_eyebrow); ?></span><?php endif; ?>
+                <h1><?php echo esc_html(mx_page_value($page_id, 'home_category_title', __('HẠT GIỐNG CÂY TRỒNG C.H VIỆT NAM', 'mam-xanh'))); ?></h1>
+                <p><?php echo esc_html(mx_page_value($page_id, 'home_category_text', __('Chúng tôi nhập khẩu và phân phối các sản phẩm hạt giống cây trồng với đa dạng chủng loại, chất lượng đảm bảo.', 'mam-xanh'))); ?></p>
+            </div></div>
             <div class="category-grid">
                 <?php foreach ($terms as $term) : ?>
                     <a class="category-card" href="<?php echo esc_url(get_term_link($term)); ?>">
@@ -76,20 +78,17 @@ get_header();
     $show_about = ($about_title !== '' || $about_text !== '') && !mx_page_value($page_id, 'home_hide_about');
     if ($show_about) :
         $image = mx_page_value($page_id, 'home_about_image', mx_setting('about_image'));
-        $about = mx_page_value($page_id, 'home_about_url', mx_page_url('page-about.php'));
         ?>
-        <section class="section about-section"><div class="container about-grid">
-            <div class="about-visual">
-                <?php echo $image ? wp_get_attachment_image($image, 'large', false, ['loading' => 'lazy']) : mx_icon('seed'); ?>
-                <span class="about-stamp"><?php echo mx_icon('seed'); ?><span><?php echo esc_html(mx_page_value($page_id, 'home_about_stamp', __('Ươm mầm một cuộc sống xanh', 'mam-xanh'))); ?></span></span>
-            </div>
-            <div class="about-copy">
-                <span class="eyebrow"><?php echo esc_html(mx_page_value($page_id, 'home_about_eyebrow', sprintf(__('CÂU CHUYỆN %s', 'mam-xanh'), mb_strtoupper(mx_setting('brand', get_bloginfo('name')))))); ?></span>
+        <section class="section company-about"><div class="container">
+            <header class="company-about-heading">
                 <h2><?php echo esc_html($about_title); ?></h2>
-                <p><?php echo nl2br(esc_html($about_text)); ?></p>
-                <?php if ($about) : ?>
-                    <a class="text-link" href="<?php echo esc_url($about); ?>"><?php echo esc_html(mx_page_value($page_id, 'home_about_label', __('Tìm hiểu về chúng tôi', 'mam-xanh'))); ?></a>
-                <?php endif; ?>
+                <p><?php echo esc_html(mx_page_value($page_id, 'home_about_eyebrow')); ?></p>
+            </header>
+            <div class="company-about-grid">
+                <div class="company-about-copy"><?php echo wp_kses_post(wpautop($about_text)); ?></div>
+                <div class="company-about-image">
+                    <?php echo $image ? wp_get_attachment_image($image, 'large', false, ['loading' => 'lazy']) : mx_icon('seed'); ?>
+                </div>
             </div>
         </div></section>
     <?php endif; ?>

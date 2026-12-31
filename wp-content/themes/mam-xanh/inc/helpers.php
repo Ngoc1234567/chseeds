@@ -4,7 +4,7 @@ function mx_setting($key, $default = '') { return function_exists('mxc_setting')
 function mx_page_value($page_id, $key, $default = '') {
     // Read the saved ACF values directly so existing edits still render if ACF is disabled.
     $value = $page_id ? get_post_meta($page_id, 'mxc_page_' . $key, true) : '';
-    return is_scalar($value) && $value !== '' ? $value : $default;
+    return is_scalar($value) && ($value !== '' || (str_starts_with($key, 'home_') && $page_id && metadata_exists('post', $page_id, 'mxc_page_' . $key))) ? $value : $default;
 }
 function mx_site_copy_page_id() {
     $page_id = (int) get_option('page_on_front');
@@ -58,7 +58,12 @@ function mx_languages() {
     foreach ($languages as $language) { if (!empty($language['no_translation'])) { continue; } echo '<a lang="' . esc_attr($language['slug']) . '" hreflang="' . esc_attr($language['slug']) . '" href="' . esc_url($language['url']) . '"' . (!empty($language['current_lang']) ? ' aria-current="true"' : '') . '>' . esc_html(strtoupper($language['slug'])) . '</a>'; }
     echo '</nav>';
 }
-function mx_demo_badge($id = null) { if (get_post_meta($id ?: get_the_ID(), '_mxc_demo', true)) { echo '<span class="demo-badge">' . esc_html__('DEMO · Minh họa', 'mam-xanh') . '</span>'; } }
+function mx_demo_badge($id = null) {
+    $image_id = get_post_thumbnail_id($id ?: get_the_ID());
+    if ($image_id && get_post_meta($image_id, '_mxc_demo_asset', true)) {
+        echo '<span class="demo-badge">' . esc_html__('DEMO · Minh họa', 'mam-xanh') . '</span>';
+    }
+}
 function mx_featured_query($args = []) {
     // All products receive a default featured flag; LEFT JOIN also supports old/imported products without the flag.
     $filter = function ($clauses, $query) {

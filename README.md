@@ -8,7 +8,7 @@ Custom theme và plugin theo đặc tả `chseeds-wordpress.md`. Website giới 
 - `wp-content/themes/mam-xanh/`: theme, template, CSS/JS cục bộ.
 - `wp-content/plugins/mam-xanh-catalog/`: loại nội dung hạt giống và banner, nhóm hạt giống, cài đặt, trường ACF, Media Library và công cụ nhập demo từ admin hoặc WP-CLI.
 - `wp-content/plugins/advanced-custom-fields/` và `wp-content/plugins/classic-editor/`: ACF bản miễn phí và Classic Editor từ WordPress.org.
-- `data/demo-products.json` trong plugin: 6 nhóm, 55 sản phẩm với SKU/slug xác định.
+- `data/demo-products.json` trong plugin: 6 nhóm, 55 sản phẩm với slug xác định.
 - `data/images/`: 65 ảnh demo tự tạo. Mỗi ảnh sản phẩm ghi rõ DEMO, chỉ minh họa **nhóm cây**, không mô tả chính xác từng giống hoặc bao bì thật.
 - `scripts/create-demo-images.py`: tái tạo bộ ảnh (Python 3 + Pillow; chỉ cần khi muốn tái tạo, website không cần Python).
 - `tests/`: kiểm thử WordPress và Chrome; xem [TESTING.md](TESTING.md).
@@ -76,10 +76,12 @@ Giá/đơn tối thiểu/cung ứng mặc định “Liên hệ”; không có �
 
 ## Quản trị nội dung
 
-**Cài đặt → Website hạt giống**:
+**Trang → Trang chủ → Chỉnh sửa** là nơi nhập nội dung trang chủ. Nhấn **Cập nhật** một lần để lưu các khối, banner và thông tin chung.
+
+**Trang chủ · Thương hiệu, liên hệ, chân trang và dịch vụ**:
 
 - Thương hiệu, tagline, giới thiệu footer, liên hệ, người phụ trách, địa chỉ, giờ làm việc, pháp lý và bản quyền.
-- Ảnh/nội dung giới thiệu ngắn, banner ngang và CTA; bỏ trống tiêu đề để ẩn banner ngang.
+- Ảnh/nội dung giới thiệu và banner ngang nằm trong **Trang chủ · Nội dung các khối**, tại tab tương ứng. Dùng công tắc ẩn để tắt từng khối.
 - Số sản phẩm/trang (mặc định 12), số sản phẩm mỗi section (1–8), thứ tự và bật/tắt section. Nhóm trống tự ẩn.
 - Bốn giá trị dịch vụ và icon preset; phải xác thực nội dung trước khi công bố.
 - Bật/tắt nút gọi, Zalo, email. Nhập Zalo bằng URL đầy đủ, ví dụ URL chính thức do doanh nghiệp cung cấp.
@@ -87,13 +89,13 @@ Giá/đơn tối thiểu/cung ứng mặc định “Liên hệ”; không có �
 
 **Giao diện → Tùy biến**: logo và favicon qua nhận diện website. **Giao diện → Menu**: gán menu vào “Menu chính” và “Menu chân trang”; có dropdown danh mục.
 
-**Hạt giống → Thêm mới**: nhập tên và nội dung bằng Classic Editor, chọn **Nhóm hạt giống** và **Ảnh đại diện**, rồi điền giá, đơn tối thiểu, cung ứng, giao hàng, thanh toán, SKU, quy cách và thông tin phụ trách trong khung **Thông tin hạt giống** của ACF. Thêm ảnh phụ bằng **Thư viện ảnh sản phẩm** và bấm **Đăng**. Khi ACF tắt, các trường trở về khung mặc định của catalogue và dùng cùng dữ liệu đã lưu.
+**Hạt giống → Thêm mới**: nhập tên và nội dung bằng Classic Editor, chọn **Nhóm hạt giống** và **Ảnh đại diện**, rồi điền giá, đơn tối thiểu, cung ứng, giao hàng, thanh toán, quy cách và thông tin phụ trách trong khung **Thông tin hạt giống** của ACF. Thêm ảnh phụ bằng **Thư viện ảnh sản phẩm** và bấm **Đăng**. Khi ACF tắt, các trường trở về khung mặc định của catalogue và dùng cùng dữ liệu đã lưu.
 
 **Hạt giống → Nhóm hạt giống**: sửa tên/mô tả, ảnh và thứ tự. Có thể tạo danh mục con; sidebar dùng accordion cho nhóm con.
 
-**Hạt giống → Banner trang chủ**: title/editor, ảnh desktop, ảnh mobile tùy chọn, CTA, nhãn nhỏ, thứ tự và bật/tắt. Publish để hiển thị. Slider tối đa 10 slide; demo có 3. Chỉ một slide thì không có controls/autoplay; không có slide thì có hero tối giản. Slider đổi khoảng 5,5 giây, hỗ trợ trước/sau, dots, pause, swipe, hover/focus pause và reduced motion.
+**Trang → Trang chủ → Banner đầu trang**: thêm/xóa banner, chọn ảnh desktop và ảnh mobile tùy chọn. Banner chỉ hiển thị ảnh, không có chữ hoặc nút bấm. Dùng nút Lên/Xuống để đổi thứ tự, bỏ chọn Hiển thị để ẩn, rồi nhấn Cập nhật trang. Các banner cũ được đọc nguyên trạng cho đến lần lưu Trang chủ đầu tiên; sau đó dùng danh sách banner lưu trên trang, kể cả khi xóa hết. Bản ghi banner cũ vẫn được giữ lại; menu quản trị banner riêng đã ẩn. Slider tối đa 10 slide; demo có 3. Chỉ một slide thì không có controls/autoplay; không có ảnh banner hợp lệ thì ẩn khối banner. Slider đổi khoảng 5,5 giây, hỗ trợ trước/sau, dots, pause, swipe, hover/focus pause và reduced motion.
 
-**Trang**: chỉnh Giới thiệu và Liên hệ trong WordPress Admin. Nếu tạo thủ công, chọn template tương ứng trong thuộc tính trang và đưa vào menu. Trang chủ lấy nội dung từ banner và thiết lập section.
+**Trang**: chỉnh Giới thiệu và Liên hệ trong WordPress Admin. Nếu tạo thủ công, chọn template tương ứng trong thuộc tính trang và đưa vào menu. Trang chủ quản lý banner, các khối nội dung, thông tin chung và thiết lập section trực tiếp trên màn hình sửa Trang chủ. Dữ liệu sản phẩm và nhóm vẫn nhập riêng ở mục Hạt giống. Logo/favicon vẫn đặt ở Giao diện → Tùy biến.
 
 ## Đa ngôn ngữ
 

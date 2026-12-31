@@ -74,7 +74,7 @@ class MXC_Demo_Importer {
             [$id, $new] = $this->insert('seed_product', $product['slug'], $product['title'], '<!-- wp:paragraph --><p>Sản phẩm mẫu để tham khảo bố cục danh mục. Hình minh họa chung cho nhóm cây, không phải ảnh giống hoặc bao bì thực tế.</p><!-- /wp:paragraph --><!-- wp:heading --><h2 class="wp-block-heading">Thông tin gieo trồng</h2><!-- /wp:heading --><!-- wp:paragraph --><p>Cần bổ sung mùa vụ, điều kiện gieo trồng và hướng dẫn đã được xác thực cho từng giống trước khi xuất bản chính thức.</p><!-- /wp:paragraph -->', ['menu_order' => $index, 'post_excerpt' => 'Dữ liệu DEMO — tên cây phổ thông, chưa phải thông tin cung ứng chính thức.']);
             if (!$new || $this->dry) { continue; }
             $this->fail_if_error(wp_set_object_terms($id, [(int) $terms[$product['category']]], 'seed_category'));
-            foreach (['product_price' => 'Liên hệ', 'minimum_order' => 'Liên hệ', 'product_sku' => $product['sku'], 'is_featured' => $index % 9 === 0 ? 1 : 0] as $key => $value) { update_post_meta($id, $key, $value); }
+            foreach (['product_price' => 'Liên hệ', 'minimum_order' => 'Liên hệ', 'is_featured' => $index % 9 === 0 ? 1 : 0] as $key => $value) { update_post_meta($id, $key, $value); }
             set_post_thumbnail($id, $image);
         }
         [$home, $new_home] = $this->insert('page', 'trang-chu', 'Trang chủ', '');
@@ -106,7 +106,7 @@ class MXC_Demo_Importer {
             $sections = [];
             foreach ($data['categories'] as $i => $category) { $sections[$terms[$category['slug']]] = ['enabled' => true, 'limit' => $i === 0 ? 4 : 8, 'order' => $i + 1]; }
             add_option('mxc_settings', [
-                'brand' => 'Mầm Xanh', 'tagline' => 'Gieo mầm xanh, nuôi dưỡng cuộc sống', 'footer_intro' => 'Website mẫu giới thiệu hạt giống và cảm hứng gieo trồng. Nội dung cần được xác thực trước khi sử dụng chính thức.',
+                'brand' => 'Mầm Xanh', 'tagline' => 'Chuyên cung cấp hạt giống cây trồng đảm bảo chất lượng cao, giá thành hợp lý!', 'footer_intro' => 'Website mẫu giới thiệu hạt giống và cảm hứng gieo trồng. Nội dung cần được xác thực trước khi sử dụng chính thức.',
                 'about_title' => 'Từ một hạt giống, đến ngàn điều xanh', 'about_text' => 'Một góc ban công, một mảnh vườn nhỏ, hay đơn giản là niềm vui tự tay gieo trồng. Mầm Xanh mang đến một không gian để bạn khám phá hạt giống và bắt đầu câu chuyện xanh của riêng mình.\n\nNội dung giới thiệu mẫu — hãy thay bằng câu chuyện thật của doanh nghiệp.', 'about_image' => $this->image('about.jpg', 'DEMO — minh họa khu vườn Mầm Xanh'),
                 'banner_title' => 'Gieo hôm nay, xanh ngày mai.', 'banner_text' => 'Để mỗi góc nhỏ đều có thể trở thành một khu vườn của riêng bạn.', 'banner_label' => 'Tìm cảm hứng gieo trồng', 'banner_url' => get_permalink($about), 'banner_image' => $this->image('hero-2.jpg', 'DEMO — khu vườn minh họa'),
                 'per_page' => 12, 'sections' => $sections, 'show_phone' => false, 'show_zalo' => false, 'show_email' => false,

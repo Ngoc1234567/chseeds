@@ -59,6 +59,7 @@ add_action('admin_init', function () {
     register_setting('mxc_settings_group', 'mxc_settings', ['type' => 'array', 'sanitize_callback' => 'mxc_sanitize_settings']);
     add_settings_section('mxc_general', __('Nội dung và liên hệ', 'mam-xanh-catalog'), function () { echo '<p>' . esc_html__('Để trống thông tin chưa xác thực. Logo và favicon đặt tại Giao diện → Tùy biến. Demo không phải cam kết thương mại.', 'mam-xanh-catalog') . '</p>'; }, 'mxc-settings');
     foreach (mxc_settings_fields() as $key => $field) {
+        if (str_starts_with($key, 'about_') || str_starts_with($key, 'banner_')) { continue; }
         add_settings_field($key, esc_html($field[0]), 'mxc_settings_input', 'mxc-settings', 'mxc_general', ['key' => $key, 'type' => $field[1]]);
     }
 });
@@ -69,12 +70,19 @@ function mxc_settings_input($args) {
     elseif ($args['type'] === 'media') { mxc_media_field($name, $value); }
     else { echo '<input class="regular-text" type="' . esc_attr($args['type']) . '" name="' . esc_attr($name) . '" value="' . esc_attr($value) . '"' . ($args['type'] === 'number' ? ' min="1" max="48"' : '') . '>'; }
 }
-add_action('admin_menu', function () { add_options_page(__('Website hạt giống', 'mam-xanh-catalog'), __('Website hạt giống', 'mam-xanh-catalog'), 'manage_options', 'mxc-settings', 'mxc_settings_page'); });
+// Keep old bookmarks working; content is now edited on the front page.
+add_action('admin_menu', function () { add_submenu_page(null, __('Website hạt giống', 'mam-xanh-catalog'), __('Website hạt giống', 'mam-xanh-catalog'), 'manage_options', 'mxc-settings', 'mxc_settings_page'); });
 function mxc_settings_page() {
     if (!current_user_can('manage_options')) { return; }
-    $options = get_option('mxc_settings', []);
+    $home = mxc_home_page_id();
+    if ($home) { echo '<div class="wrap"><p><a href="' . esc_url(get_edit_post_link($home)) . '">' . esc_html__('Chỉnh sửa nội dung tại Trang chủ', 'mam-xanh-catalog') . '</a></p></div>'; return; }
     echo '<div class="wrap"><h1>' . esc_html__('Website hạt giống', 'mam-xanh-catalog') . '</h1><form action="options.php" method="post">';
-    settings_fields('mxc_settings_group'); do_settings_sections('mxc-settings');
+    settings_fields('mxc_settings_group'); mxc_render_home_settings();
+    submit_button(); echo '</form></div>';
+}
+function mxc_render_home_settings() {
+    $options = get_option('mxc_settings', []);
+    do_settings_sections('mxc-settings');
     echo '<h2>' . esc_html__('Section trang chủ', 'mam-xanh-catalog') . '</h2><p>' . esc_html__('Bật/tắt, số sản phẩm và thứ tự cho từng nhóm. Nhóm trống tự ẩn.', 'mam-xanh-catalog') . '</p><table class="widefat"><thead><tr><th>Nhóm</th><th>Hiện</th><th>Số sản phẩm</th><th>Thứ tự</th></tr></thead><tbody>';
     $terms = get_terms(['taxonomy' => 'seed_category', 'hide_empty' => false]);
     foreach (is_wp_error($terms) ? [] : $terms as $term) {
@@ -88,7 +96,6 @@ function mxc_settings_page() {
         foreach (['leaf' => 'Lá', 'chat' => 'Tư vấn', 'seed' => 'Hạt giống', 'truck' => 'Giao nhận'] as $key => $label) { echo '<option value="' . esc_attr($key) . '" ' . selected($row['icon'] ?? '', $key, false) . '>' . esc_html($label) . '</option>'; }
         echo '</select></label><p><label>Mô tả <textarea class="large-text" name="' . esc_attr($prefix) . '[text]">' . esc_textarea($row['text'] ?? '') . '</textarea></label></p></fieldset>';
     }
-    submit_button(); echo '</form></div>';
 }
 add_action('init', function () {
     if (!function_exists('pll_register_string')) { return; }
