@@ -35,8 +35,8 @@ get_header();
                     <?php foreach ($details as $key => $label) : $value = $values[$key]; if (!$value) { continue; } ?>
                         <div><dt><?php echo esc_html($label); ?></dt><dd>
                             <?php if ($key === 'hotline' || $key === 'email') : ?>
-                                <a href="<?php echo esc_url($key === 'hotline' ? mx_phone_href($value) : 'mailto:' . sanitize_email($value)); ?>"><?php echo esc_html($value); ?></a>
-                            <?php else : echo esc_html($value); endif; ?>
+                                <a href="<?php echo esc_url($key === 'hotline' ? mx_phone_href($value) : 'mailto:' . sanitize_email($value)); ?>"><?php echo mx_icon($key === 'email' ? 'mail' : 'phone') . esc_html($value); ?></a>
+                            <?php else : if ($key === 'address') { echo mx_icon('pin'); } echo esc_html($value); endif; ?>
                         </dd></div>
                     <?php endforeach; ?>
                 </dl>

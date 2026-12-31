@@ -52,7 +52,7 @@ get_header();
         if (!$query->have_posts()) { continue; }
         $visible++;
         ?>
-        <section class="section products-section <?php echo $visible % 2 ? 'soft-section' : ''; ?>"><div class="container">
+        <section class="section products-section <?php echo $visible % 2 ? 'soft-section' : ''; ?>" data-category="<?php echo esc_attr($term->slug); ?>"><div class="container">
             <div class="section-heading"><div>
                 <span class="eyebrow"><?php echo esc_html(mx_page_value($page_id, 'home_product_eyebrow', __('TỪ HẠT GIỐNG ĐẾN KHU VƯỜN', 'mam-xanh'))); ?></span>
                 <h2><?php echo esc_html(str_starts_with(mb_strtolower($term->name), 'hạt giống') ? $term->name : sprintf(__('Hạt giống %s', 'mam-xanh'), mb_strtolower($term->name))); ?></h2>
@@ -95,7 +95,6 @@ get_header();
     <?php if (!$terms && !$show_about && !$show_banner && !$show_content) : ?>
         <section class="container section"><h2><?php echo esc_html(get_bloginfo('name')); ?></h2><p><?php esc_html_e('Nội dung khu vườn đang được chuẩn bị. Hãy quay lại sau nhé.', 'mam-xanh'); ?></p></section>
     <?php endif; ?>
-    <?php if (!mx_page_value($page_id, 'home_hide_benefits')) { get_template_part('template-parts/benefits'); } ?>
 <?php endif; ?>
 </main>
 <?php get_footer(); ?>

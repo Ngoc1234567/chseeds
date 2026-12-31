@@ -42,25 +42,6 @@ add_action('acf/init', function () {
     ], 'post_type', 'page');
 
     $register('home', __('Trang chủ · Nội dung các khối', 'mam-xanh-catalog'), [
-        $field('home_header_tab', __('Đầu trang', 'mam-xanh-catalog'), 'tab'),
-        $field('home_header_contact_label', __('Chữ nút liên hệ trên menu', 'mam-xanh-catalog')),
-        $field('home_catalog_tab', __('Danh mục', 'mam-xanh-catalog'), 'tab'),
-        $field('home_hide_categories', __('Ẩn lưới nhóm hạt giống', 'mam-xanh-catalog'), 'true_false'),
-        $field('home_category_eyebrow', __('Nhãn khối nhóm hạt giống', 'mam-xanh-catalog')),
-        $field('home_category_title', __('Tiêu đề khối nhóm hạt giống', 'mam-xanh-catalog')),
-        $field('home_category_text', __('Mô tả khối nhóm hạt giống', 'mam-xanh-catalog'), 'textarea'),
-        $field('home_product_eyebrow', __('Nhãn chung cho các khối sản phẩm', 'mam-xanh-catalog')),
-        $field('home_product_label', __('Chữ nút xem tất cả sản phẩm trong nhóm', 'mam-xanh-catalog')),
-        $field('home_banner_tab', __('Banner ngang', 'mam-xanh-catalog'), 'tab'),
-        $field('home_hide_banner', __('Ẩn banner ngang', 'mam-xanh-catalog'), 'true_false'),
-        $field('home_banner_eyebrow', __('Nhãn banner ngang', 'mam-xanh-catalog')),
-        $field('home_banner_title', __('Tiêu đề banner ngang', 'mam-xanh-catalog'), 'text', [
-            'instructions' => __('Chỉnh nội dung banner ngang tại đây; bật Ẩn banner ngang nếu không muốn hiển thị.', 'mam-xanh-catalog'),
-        ]),
-        $field('home_banner_text', __('Mô tả banner ngang', 'mam-xanh-catalog'), 'textarea'),
-        $field('home_banner_image', __('Ảnh banner ngang', 'mam-xanh-catalog'), 'image'),
-        $field('home_banner_label', __('Chữ nút banner ngang', 'mam-xanh-catalog')),
-        $field('home_banner_url', __('URL nút banner ngang', 'mam-xanh-catalog'), 'url'),
         $field('home_about_tab', __('Giới thiệu ngắn', 'mam-xanh-catalog'), 'tab'),
         $field('home_hide_about', __('Ẩn khối giới thiệu ngắn', 'mam-xanh-catalog'), 'true_false'),
         $field('home_about_eyebrow', __('Nhãn khối giới thiệu ngắn', 'mam-xanh-catalog')),
@@ -69,12 +50,11 @@ add_action('acf/init', function () {
         ]),
         $field('home_about_text', __('Nội dung giới thiệu', 'mam-xanh-catalog'), 'wysiwyg'),
         $field('home_about_image', __('Ảnh giới thiệu ngắn', 'mam-xanh-catalog'), 'image'),
-        $field('home_footer_tab', __('Chân trang và dịch vụ', 'mam-xanh-catalog'), 'tab'),
+        $field('home_footer_tab', __('Chân trang', 'mam-xanh-catalog'), 'tab'),
         $field('home_footer_note', __('Câu chú thích chân trang', 'mam-xanh-catalog')),
         $field('home_footer_explore_title', __('Tiêu đề cột menu chân trang', 'mam-xanh-catalog')),
         $field('home_footer_catalog_title', __('Tiêu đề cột hạt giống', 'mam-xanh-catalog')),
         $field('home_footer_contact_title', __('Tiêu đề cột liên hệ', 'mam-xanh-catalog')),
-        $field('home_hide_benefits', __('Ẩn khối giá trị dịch vụ trên Trang chủ', 'mam-xanh-catalog'), 'true_false'),
     ], 'page_type', 'front_page');
 
     $register('about', __('Các khối Giới thiệu', 'mam-xanh-catalog'), [
@@ -107,11 +87,7 @@ add_action('acf/init', function () {
         $field('contact_map_text', __('Lời nhắn khi chưa có bản đồ', 'mam-xanh-catalog'), 'textarea'),
     ], 'page_template', 'page-contact.php');
 
-    $register('routes', __('Danh mục, Tìm kiếm và trang 404', 'mam-xanh-catalog'), [
-        $field('catalog_tab', __('Danh mục', 'mam-xanh-catalog'), 'tab'),
-        $field('catalog_eyebrow', __('Nhãn chung đầu trang danh mục và tìm kiếm', 'mam-xanh-catalog')),
-        $field('catalog_title', __('Tiêu đề trang tất cả hạt giống', 'mam-xanh-catalog')),
-        $field('catalog_text', __('Mô tả trang tất cả hạt giống', 'mam-xanh-catalog'), 'textarea'),
+    $register('routes', __('Tìm kiếm và trang 404', 'mam-xanh-catalog'), [
         $field('search_tab', __('Tìm kiếm', 'mam-xanh-catalog'), 'tab'),
         $field('search_text', __('Lời dẫn trang kết quả tìm kiếm', 'mam-xanh-catalog'), 'textarea'),
         $field('empty_title', __('Tiêu đề khi không có sản phẩm', 'mam-xanh-catalog')),

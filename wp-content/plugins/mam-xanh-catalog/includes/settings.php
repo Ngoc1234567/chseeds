@@ -51,7 +51,7 @@ function mxc_sanitize_settings($input) {
     for ($i = 0; $i < 4; $i++) {
         $row = $input['benefits'][$i] ?? [];
         $icon = sanitize_key($row['icon'] ?? 'leaf');
-        $out['benefits'][$i] = ['title' => sanitize_text_field($row['title'] ?? ''), 'text' => sanitize_textarea_field($row['text'] ?? ''), 'icon' => in_array($icon, ['leaf', 'chat', 'seed', 'truck'], true) ? $icon : 'leaf'];
+        $out['benefits'][$i] = ['title' => sanitize_text_field($row['title'] ?? ''), 'text' => sanitize_textarea_field($row['text'] ?? ''), 'icon' => in_array($icon, ['leaf', 'chat', 'seed', 'truck', 'badge', 'package', 'tag'], true) ? $icon : 'leaf'];
     }
     return $out;
 }
@@ -93,7 +93,7 @@ function mxc_render_home_settings() {
     for ($i = 0; $i < 4; $i++) {
         $row = $options['benefits'][$i] ?? []; $prefix = 'mxc_settings[benefits][' . $i . ']';
         echo '<fieldset style="margin:20px 0"><legend>' . esc_html(sprintf(__('Giá trị %d', 'mam-xanh-catalog'), $i + 1)) . '</legend><label>Tiêu đề <input name="' . esc_attr($prefix) . '[title]" value="' . esc_attr($row['title'] ?? '') . '"></label> <label>Icon <select name="' . esc_attr($prefix) . '[icon]">';
-        foreach (['leaf' => 'Lá', 'chat' => 'Tư vấn', 'seed' => 'Hạt giống', 'truck' => 'Giao nhận'] as $key => $label) { echo '<option value="' . esc_attr($key) . '" ' . selected($row['icon'] ?? '', $key, false) . '>' . esc_html($label) . '</option>'; }
+        foreach (['leaf' => 'Lá', 'chat' => 'Tư vấn', 'seed' => 'Hạt giống', 'truck' => 'Giao nhận', 'badge' => 'Chất lượng', 'package' => 'Cung ứng / Thùng hàng', 'tag' => 'Giá thành / Thẻ giá'] as $key => $label) { echo '<option value="' . esc_attr($key) . '" ' . selected($row['icon'] ?? '', $key, false) . '>' . esc_html($label) . '</option>'; }
         echo '</select></label><p><label>Mô tả <textarea class="large-text" name="' . esc_attr($prefix) . '[text]">' . esc_textarea($row['text'] ?? '') . '</textarea></label></p></fieldset>';
     }
 }
