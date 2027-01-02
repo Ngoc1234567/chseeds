@@ -12,7 +12,7 @@
     if (!submenu) return;
     submenu.id = `submenu-${i}`;
     const toggle = document.createElement('button');
-    toggle.type = 'button'; toggle.className = 'submenu-toggle'; toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', submenu.id); toggle.setAttribute('aria-label', mxLabels.submenu + ': ' + item.querySelector('a').textContent); toggle.textContent = '⌄';
+    toggle.type = 'button'; toggle.className = 'submenu-toggle'; toggle.setAttribute('aria-expanded', 'false'); toggle.setAttribute('aria-controls', submenu.id); toggle.setAttribute('aria-label', mxLabels.submenu + ': ' + item.querySelector('a').textContent);
     item.insertBefore(toggle, submenu);
     toggle.addEventListener('click', () => { const open = toggle.getAttribute('aria-expanded') !== 'true'; toggle.setAttribute('aria-expanded', String(open)); item.classList.toggle('submenu-open', open); });
     item.addEventListener('keydown', e => { if (e.key === 'Escape') { item.classList.remove('submenu-open'); toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); e.stopPropagation(); } });

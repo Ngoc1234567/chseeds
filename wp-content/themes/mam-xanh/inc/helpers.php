@@ -55,12 +55,25 @@ function mx_search_form($id = 'search') {
     echo '<form role="search" method="get" class="search-form" action="' . esc_url(home_url('/')) . '"><label class="screen-reader-text" for="' . esc_attr($id) . '">' . esc_html__('Tìm hạt giống', 'mam-xanh') . '</label><input id="' . esc_attr($id) . '" type="search" name="s" value="' . esc_attr(get_search_query(false)) . '" placeholder="' . esc_attr__('Bạn muốn gieo trồng gì?', 'mam-xanh') . '"><input type="hidden" name="post_type" value="seed_product"><button class="icon-button" type="submit" aria-label="' . esc_attr__('Tìm kiếm', 'mam-xanh') . '">' . mx_icon('search') . '</button></form>';
 }
 function mx_languages() {
-    if (!function_exists('pll_the_languages')) { return; }
-    $languages = pll_the_languages(['raw' => 1, 'hide_if_empty' => 1, 'hide_if_no_translation' => 1]);
-    if (!is_array($languages) || count($languages) < 2) { return; }
-    echo '<nav class="languages" aria-label="' . esc_attr__('Ngôn ngữ', 'mam-xanh') . '">';
-    foreach ($languages as $language) { if (!empty($language['no_translation'])) { continue; } echo '<a lang="' . esc_attr($language['slug']) . '" hreflang="' . esc_attr($language['slug']) . '" href="' . esc_url($language['url']) . '"' . (!empty($language['current_lang']) ? ' aria-current="true"' : '') . '>' . esc_html(strtoupper($language['slug'])) . '</a>'; }
-    echo '</nav>';
+    if (!function_exists('pll_the_languages')) {
+        return;
+    }
+    $languages = pll_the_languages(['raw' => true, 'hide_if_empty' => false, 'hide_if_no_translation' => false]);
+    if (empty($languages['vi']['url']) || empty($languages['en']['url'])) {
+        return;
+    }
+    $labels = ['vi' => 'VI · Tiếng Việt', 'en' => 'EN · English'];
+    ?>
+    <nav class="languages" aria-label="<?php esc_attr_e('Ngôn ngữ', 'mam-xanh'); ?>">
+        <?php foreach ($labels as $code => $label) : ?>
+            <a lang="<?php echo esc_attr($code); ?>" hreflang="<?php echo esc_attr($code); ?>"
+                aria-label="<?php echo esc_attr($label); ?>" href="<?php echo esc_url($languages[$code]['url']); ?>"
+                <?php if (!empty($languages[$code]['current_lang'])) : ?>aria-current="true"<?php endif; ?>>
+                <?php echo esc_html(strtoupper($code)); ?>
+            </a>
+        <?php endforeach; ?>
+    </nav>
+    <?php
 }
 function mx_demo_badge($id = null) {
     $image_id = get_post_thumbnail_id($id ?: get_the_ID());
