@@ -8,7 +8,7 @@ class MXC_Legacy_Importer {
     private const CSV_BYTES = 1024 * 1024;
     private const MIMES = ['jpg|jpeg|jpe' => 'image/jpeg', 'png' => 'image/png', 'webp' => 'image/webp', 'gif' => 'image/gif'];
 
-    public static function read_csv(string $path): array {
+    public static function read_csv(string $path, bool $english = false): array {
         $size = filesize($path);
         if (!$size || $size > self::CSV_BYTES || !($file = fopen($path, 'rb'))) {
             throw new RuntimeException(__('File CSV phải có dữ liệu và không quá 1 MB.', 'mam-xanh-catalog'));
@@ -18,8 +18,11 @@ class MXC_Legacy_Importer {
                 rewind($file);
             }
             $header = fgetcsv($file, 0, ',', '"', '') ?: [];
-            if (array_diff(['link1', 'image1', 'data1'], $header) || count($header) !== count(array_unique($header))) {
-                throw new RuntimeException(__('CSV cần có ba cột link1, image1 và data1.', 'mam-xanh-catalog'));
+            $required = $english ? ['link1', 'data1'] : ['link1', 'image1', 'data1'];
+            if (array_diff($required, $header) || count($header) !== count(array_unique($header))) {
+                throw new RuntimeException($english
+                    ? __('CSV tiếng Anh cần có cột link1 và data1.', 'mam-xanh-catalog')
+                    : __('CSV cần có ba cột link1, image1 và data1.', 'mam-xanh-catalog'));
             }
             $rows = [];
             $seen = [];
@@ -40,7 +43,7 @@ class MXC_Legacy_Importer {
                     throw new RuntimeException(sprintf(__('Mã nguồn %1$s bị lặp ở dòng %2$d.', 'mam-xanh-catalog'), $data['id'], $line));
                 }
                 $seen[$data['id']] = true;
-                $rows[] = $data + ['image' => trim($row['image1'])];
+                $rows[] = $data + ['image' => $english ? '' : trim($row['image1'])];
             }
             if (!$rows) {
                 throw new RuntimeException(__('CSV chưa có dòng sản phẩm.', 'mam-xanh-catalog'));
@@ -83,26 +86,37 @@ class MXC_Legacy_Importer {
             . dirname($path) . '/' . rawurlencode($filename);
     }
 
-    private static function find_product(string $source_id): int {
+    private static function find_product(string $source_id, string $language = ''): int {
         $ids = get_posts([
             'post_type' => 'seed_product',
             'post_status' => array_values(get_post_stati()),
-            'numberposts' => 1,
+            'numberposts' => $language === '' ? 1 : -1,
             'fields' => 'ids',
             'lang' => '',
             'meta_key' => self::SOURCE_META,
             'meta_value' => $source_id,
         ]);
-        return (int) ($ids[0] ?? 0);
+        foreach ($ids as $id) {
+            if ($language === '' || pll_get_post_language($id) === $language) {
+                return (int) $id;
+            }
+        }
+        return 0;
     }
 
-    private static function find_product_by_title(string $title): int {
+    private static function find_product_by_title_in_category(string $title, int $term_id): int {
         $products = get_posts([
             'post_type' => 'seed_product',
             'post_status' => array_values(get_post_stati()),
             'numberposts' => -1,
             'lang' => '',
             'title' => wp_slash($title),
+            'tax_query' => [[
+                'taxonomy' => 'seed_category',
+                'field' => 'term_id',
+                'terms' => [$term_id],
+                'include_children' => false,
+            ]],
         ]);
         // Keep Vietnamese accents significant even on accent-insensitive database collations.
         $pattern = '~^' . preg_quote($title, '~') . '$~iuD';
@@ -143,6 +157,29 @@ class MXC_Legacy_Importer {
 
     public static function import_row(string $link, string $title, string $image, ?array $upload, string $category, string $category_name): array {
         $row = self::product_data($link, $title);
+        return self::with_import_lock(function () use ($row, $image, $upload, $category, $category_name) {
+            return self::save_product($row, $image, $upload, $category, $category_name);
+        });
+    }
+
+    public static function can_import_english(): bool {
+        return function_exists('pll_languages_list')
+            && function_exists('pll_save_post_translations')
+            && pll_is_translated_post_type('seed_product')
+            && !array_diff(['vi', 'en'], pll_languages_list());
+    }
+
+    public static function import_english(string $link, string $title): array {
+        if (!self::can_import_english()) {
+            throw new RuntimeException(__('Hãy bật Polylang cho Hạt giống và cấu hình Tiếng Việt (vi) cùng English (en).', 'mam-xanh-catalog'));
+        }
+        $row = self::product_data($link, $title);
+        return self::with_import_lock(function () use ($row) {
+            return self::save_english($row);
+        });
+    }
+
+    private static function with_import_lock(callable $save): array {
         global $wpdb;
         // Use the same site lock as the demo importer to serialize category creation.
         $lock = 'mxc_demo_' . md5(DB_NAME . ':' . $wpdb->prefix);
@@ -150,10 +187,71 @@ class MXC_Legacy_Importer {
             throw new RuntimeException(__('Đang có lượt nhập khác. Hãy thử lại sau.', 'mam-xanh-catalog'));
         }
         try {
-            return self::save_product($row, $image, $upload, $category, $category_name);
+            return $save();
         } finally {
             $wpdb->get_var($wpdb->prepare('SELECT RELEASE_LOCK(%s)', $lock));
         }
+    }
+
+    private static function save_english(array $row): array {
+        $source_id = self::find_product($row['id'], 'vi');
+        if (!$source_id || get_post_status($source_id) === 'trash') {
+            throw new RuntimeException(sprintf(__('Không tìm thấy bản tiếng Việt cho mã %s. Hãy kiểm tra link1 và ngôn ngữ của bản gốc.', 'mam-xanh-catalog'), $row['id']));
+        }
+        if (!current_user_can('edit_post', $source_id)) {
+            throw new RuntimeException(__('Bạn không có quyền chỉnh sửa sản phẩm tiếng Việt này.', 'mam-xanh-catalog'));
+        }
+        $translations = pll_get_post_translations($source_id);
+        if (!empty($translations['en'])) {
+            return ['id' => (int) $translations['en'], 'status' => 'skipped_translation'];
+        }
+        $image_id = get_post_thumbnail_id($source_id);
+        if (!$image_id || !wp_attachment_is_image($image_id)) {
+            throw new RuntimeException(__('Bản tiếng Việt chưa có ảnh đại diện. Hãy bổ sung ảnh rồi nhập lại dòng này.', 'mam-xanh-catalog'));
+        }
+        $source_terms = wp_get_object_terms($source_id, 'seed_category', ['fields' => 'ids']);
+        if (is_wp_error($source_terms)) {
+            throw new RuntimeException($source_terms->get_error_message());
+        }
+        $english_terms = [];
+        foreach ($source_terms as $term_id) {
+            $english_term = pll_get_term($term_id, 'en');
+            if ($english_term) {
+                $english_terms[] = (int) $english_term;
+            }
+        }
+
+        $id = wp_insert_post(wp_slash([
+            'post_type' => 'seed_product',
+            'post_status' => 'draft',
+            'post_title' => $row['title'],
+        ]), true);
+        if (is_wp_error($id)) {
+            throw new RuntimeException($id->get_error_message());
+        }
+        try {
+            pll_set_post_language($id, 'en');
+            if (pll_get_post_language($id) !== 'en') {
+                throw new RuntimeException(__('Không gán được ngôn ngữ English trong Polylang.', 'mam-xanh-catalog'));
+            }
+            $terms = wp_set_object_terms($id, $english_terms, 'seed_category');
+            if (is_wp_error($terms)) {
+                throw new RuntimeException($terms->get_error_message());
+            }
+            if (!set_post_thumbnail($id, $image_id)) {
+                throw new RuntimeException(__('Không gắn được ảnh đại diện từ bản tiếng Việt.', 'mam-xanh-catalog'));
+            }
+            $translations['vi'] = $source_id;
+            $translations['en'] = $id;
+            pll_save_post_translations($translations);
+            if (pll_get_post($source_id, 'en') !== $id) {
+                throw new RuntimeException(__('Không liên kết được hai bản trong Polylang.', 'mam-xanh-catalog'));
+            }
+        } catch (RuntimeException $error) {
+            wp_delete_post($id, true);
+            throw $error;
+        }
+        return ['id' => $id, 'status' => 'translated'];
     }
 
     private static function save_product(array $row, string $image, ?array $upload, string $category, string $category_name): array {
@@ -163,11 +261,11 @@ class MXC_Legacy_Importer {
         }
         $created = !$id;
         if ($created) {
-            $duplicate = self::find_product_by_title($row['title']);
+            $term_id = self::category($category, $category_name);
+            $duplicate = self::find_product_by_title_in_category($row['title'], $term_id);
             if ($duplicate) {
                 return ['id' => $duplicate, 'status' => 'skipped_name'];
             }
-            $term_id = self::category($category, $category_name);
             $id = wp_insert_post(wp_slash([
                 'post_type' => 'seed_product',
                 'post_status' => 'draft',
