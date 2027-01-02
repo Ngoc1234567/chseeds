@@ -40,21 +40,19 @@
   });
   window.matchMedia('(min-width: 768px)').addEventListener('change', e => { if (e.matches) { closeFilter(); closeMenu(); } });
   $$('[data-slider]').forEach(slider => {
-    const slides = $$('[data-slide]', slider), dots = $$('[data-slide-to]', slider), pause = $('[data-pause]', slider);
+    const slides = $$('[data-slide]', slider), dots = $$('[data-slide-to]', slider);
     if (slides.length < 2) return;
-    let current = 0, timer, touchStart, manualPause = false, hovered = false;
+    let current = 0, timer, touchStart, hovered = false;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const stop = () => clearInterval(timer);
     const show = index => { current = (index + slides.length) % slides.length; slides.forEach((slide, i) => { slide.hidden = i !== current; }); dots.forEach((dot, i) => dot.setAttribute('aria-pressed', String(i === current))); };
     const sync = () => {
-      stop(); const paused = manualPause || reduced.matches;
-      pause.setAttribute('aria-label', paused ? mxLabels.play : mxLabels.pause); pause.textContent = paused ? '▷' : 'Ⅱ';
+      stop(); const paused = reduced.matches;
       if (!paused && !hovered && !slider.contains(document.activeElement) && !document.hidden) timer = setInterval(() => show(current + 1), 5500);
     };
     $('[data-prev]', slider).addEventListener('click', () => { show(current - 1); sync(); });
     $('[data-next]', slider).addEventListener('click', () => { show(current + 1); sync(); });
     dots.forEach(dot => dot.addEventListener('click', () => { show(Number(dot.dataset.slideTo)); sync(); }));
-    pause.addEventListener('click', () => { manualPause = !manualPause; sync(); });
     slider.addEventListener('mouseenter', () => { hovered = true; sync(); });
     slider.addEventListener('mouseleave', () => { hovered = false; sync(); });
     slider.addEventListener('focusin', stop); slider.addEventListener('focusout', () => setTimeout(sync, 0));

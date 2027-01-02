@@ -5,9 +5,6 @@ if (!defined('ABSPATH')) { exit; } get_header(); ?>
     <?php get_template_part('template-parts/breadcrumbs'); ?>
     <?php while (have_posts()) : the_post(); $page_id = get_the_ID(); ?>
         <div class="catalog-intro"><div class="container">
-            <?php if (!post_password_required()) : ?>
-                <span class="eyebrow"><?php echo esc_html(mx_page_value($page_id, 'eyebrow', __('TỪ NHỮNG ĐIỀU NHỎ BÉ', 'mam-xanh'))); ?></span>
-            <?php endif; ?>
             <h1><?php the_title(); ?></h1>
         </div></div>
         <article class="container section about-page content-prose">

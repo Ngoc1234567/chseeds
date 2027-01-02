@@ -1,21 +1,21 @@
 <?php
 if (!defined('ABSPATH')) { exit; }
 function mxc_product_fields() {
-    return ['product_price' => __('Giá hiển thị', 'mam-xanh-catalog'), 'minimum_order' => __('Đơn hàng tối thiểu', 'mam-xanh-catalog'), 'supply_capacity' => __('Khả năng cung ứng', 'mam-xanh-catalog'), 'delivery_info' => __('Giao hàng', 'mam-xanh-catalog'), 'payment_info' => __('Thanh toán', 'mam-xanh-catalog'), 'contact_phone' => __('Điện thoại phụ trách', 'mam-xanh-catalog'), 'contact_name' => __('Người phụ trách', 'mam-xanh-catalog'), 'product_sku' => __('Mã sản phẩm', 'mam-xanh-catalog'), 'package_size' => __('Quy cách', 'mam-xanh-catalog')];
+    return ['product_price' => __('Giá hiển thị', 'mam-xanh-catalog'), 'minimum_order' => __('Đơn hàng tối thiểu', 'mam-xanh-catalog'), 'supply_capacity' => __('Khả năng cung ứng', 'mam-xanh-catalog'), 'delivery_info' => __('Giao hàng', 'mam-xanh-catalog'), 'payment_info' => __('Thanh toán', 'mam-xanh-catalog'), 'contact_phone' => __('Điện thoại phụ trách', 'mam-xanh-catalog'), 'contact_name' => __('Người phụ trách', 'mam-xanh-catalog'), 'package_size' => __('Quy cách', 'mam-xanh-catalog')];
 }
 function mxc_attachment_ids($value) {
     if (!is_array($value)) { $value = explode(',', (string) $value); }
     return array_values(array_unique(array_filter(array_map('absint', $value), function ($id) { return wp_attachment_is_image($id); })));
 }
 function mxc_media_field($name, $value, $multiple = false) {
-    echo '<div class="mxc-media"><input type="text" class="regular-text" name="' . esc_attr($name) . '" value="' . esc_attr(is_array($value) ? implode(',', $value) : $value) . '" placeholder="Attachment ID"' . ($multiple ? ' data-multiple="1"' : '') . '><button type="button" class="button mxc-pick">' . esc_html__('Chọn ảnh', 'mam-xanh-catalog') . '</button><button type="button" class="button mxc-clear">' . esc_html__('Bỏ ảnh', 'mam-xanh-catalog') . '</button><div class="mxc-preview">';
+    echo '<div class="mxc-media"><input type="hidden" name="' . esc_attr($name) . '" value="' . esc_attr(is_array($value) ? implode(',', $value) : $value) . '"' . ($multiple ? ' data-multiple="1"' : '') . '><button type="button" class="button mxc-pick">' . esc_html__('Chọn ảnh', 'mam-xanh-catalog') . '</button><button type="button" class="button mxc-clear">' . esc_html__('Bỏ ảnh', 'mam-xanh-catalog') . '</button><div class="mxc-preview">';
     foreach (mxc_attachment_ids($value) as $id) { echo wp_get_attachment_image($id, [80, 80]); }
     echo '</div></div>';
 }
 add_action('admin_enqueue_scripts', function ($hook) {
     $screen = get_current_screen();
-    if ($hook !== 'settings_page_mxc-settings' && !in_array($screen->post_type ?? '', ['seed_product', 'seed_slide'], true) && ($screen->taxonomy ?? '') !== 'seed_category') { return; }
-    wp_enqueue_media(); wp_enqueue_script('mxc-admin', MXC_URL . 'assets/admin.js', [], '1.0.0', true);
+    if ($hook !== 'settings_page_mxc-settings' && !in_array($screen->post_type ?? '', ['seed_product', 'seed_slide'], true) && !(($screen->post_type ?? '') === 'page' && mxc_is_home_page(absint($_GET['post'] ?? 0))) && ($screen->taxonomy ?? '') !== 'seed_category') { return; }
+    wp_enqueue_media(); wp_enqueue_script('mxc-admin', MXC_URL . 'assets/admin.js', [], (string) filemtime(MXC_PATH . 'assets/admin.js'), true);
     wp_localize_script('mxc-admin', 'mxcMedia', ['title' => __('Chọn ảnh minh họa', 'mam-xanh-catalog'), 'button' => __('Dùng ảnh này', 'mam-xanh-catalog')]);
 });
 add_action('add_meta_boxes', function () {
@@ -74,10 +74,9 @@ function mxc_save_term($id) {
     update_term_meta($id, 'image_id', wp_attachment_is_image($image) ? $image : 0); update_term_meta($id, 'display_order', absint($_POST['mxc_display_order'] ?? 0));
 }
 add_action('created_seed_category', 'mxc_save_term'); add_action('edited_seed_category', 'mxc_save_term');
-add_filter('manage_seed_product_posts_columns', function ($columns) { return array_merge(['cb' => $columns['cb'], 'mxc_thumb' => __('Ảnh', 'mam-xanh-catalog')], $columns, ['mxc_sku' => 'SKU', 'mxc_featured' => __('Nổi bật', 'mam-xanh-catalog'), 'mxc_status' => __('Trạng thái', 'mam-xanh-catalog')]); });
+add_filter('manage_seed_product_posts_columns', function ($columns) { return array_merge(['cb' => $columns['cb'], 'mxc_thumb' => __('Ảnh', 'mam-xanh-catalog')], $columns, ['mxc_featured' => __('Nổi bật', 'mam-xanh-catalog'), 'mxc_status' => __('Trạng thái', 'mam-xanh-catalog')]); });
 add_action('manage_seed_product_posts_custom_column', function ($column, $id) {
     if ($column === 'mxc_thumb') { echo get_the_post_thumbnail($id, [48, 48]); }
-    if ($column === 'mxc_sku') { echo esc_html(get_post_meta($id, 'product_sku', true)); }
     if ($column === 'mxc_featured') { echo get_post_meta($id, 'is_featured', true) ? '★' : '—'; }
     if ($column === 'mxc_status') { $status = get_post_status_object(get_post_status($id)); echo esc_html($status ? $status->label : ''); }
 }, 10, 2);

@@ -12,7 +12,7 @@ function mxc_register_types() {
     ]);
     register_post_type('seed_slide', [
         'labels' => ['name' => __('Banner trang chủ', 'mam-xanh-catalog'), 'singular_name' => __('Banner', 'mam-xanh-catalog')],
-        'public' => false, 'show_ui' => true, 'show_in_rest' => true, 'show_in_menu' => 'edit.php?post_type=seed_product',
+        'public' => false, 'show_ui' => true, 'show_in_rest' => true, 'show_in_menu' => false,
         'supports' => ['title', 'editor', 'thumbnail', 'page-attributes', 'revisions'],
     ]);
     foreach (mxc_product_fields() as $key => $label) {

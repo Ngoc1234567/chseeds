@@ -4,7 +4,7 @@ function mx_setting($key, $default = '') { return function_exists('mxc_setting')
 function mx_page_value($page_id, $key, $default = '') {
     // Read the saved ACF values directly so existing edits still render if ACF is disabled.
     $value = $page_id ? get_post_meta($page_id, 'mxc_page_' . $key, true) : '';
-    return is_scalar($value) && $value !== '' ? $value : $default;
+    return is_scalar($value) && ($value !== '' || (str_starts_with($key, 'home_') && $page_id && metadata_exists('post', $page_id, 'mxc_page_' . $key))) ? $value : $default;
 }
 function mx_site_copy_page_id() {
     $page_id = (int) get_option('page_on_front');
@@ -25,9 +25,13 @@ function mx_icon($name, $class = '') {
         'leaf' => '<path d="M20 4C10 2 3 7 5 15c7 5 14-1 15-11Z"/><path d="m4 21 11-11M9 16l-1-5m5 1 4 1"/>',
         'search' => '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/>',
         'phone' => '<path d="m7 3 3 5-3 3c2 3 3 4 6 6l3-3 5 3c0 3-2 5-5 4C8 19 3 14 2 7c0-3 2-4 5-4Z"/>',
+        'pin' => '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
         'mail' => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/>',
         'chat' => '<path d="M21 11a9 9 0 0 1-13 8l-5 2 1-5a9 9 0 1 1 17-5Z"/><path d="M8 10h8m-8 4h5"/>',
         'seed' => '<path d="M12 21V10M12 14C4 14 3 9 4 5c5 0 8 3 8 9Zm0-4c0-5 3-8 8-8 1 5-1 8-8 8Z"/>',
+        'badge' => '<circle cx="12" cy="8" r="5"/><path d="m9 13-2 8 5-3 5 3-2-8M10 8l1.5 1.5L14 7"/>',
+        'package' => '<path d="m12 3 9 5v9l-9 5-9-5V8l9-5Zm0 10 9-5M3 8l9 5v9M7.5 5.5l9 5v4"/>',
+        'tag' => '<path d="M3 3h8l10 10-8 8L3 11V3Z"/><circle cx="7.5" cy="7.5" r="1"/>',
         'truck' => '<path d="M3 6h11v11H3zM14 10h4l3 4v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="18" cy="18" r="2"/>',
         'chevron' => '<path d="m6 9 6 6 6-6"/>', 'up' => '<path d="m6 14 6-6 6 6"/>', 'menu' => '<path d="M4 6h16M4 12h16M4 18h16"/>',
         'close' => '<path d="m6 6 12 12M6 18 18 6"/>', 'prev' => '<path d="m15 5-7 7 7 7"/>', 'next' => '<path d="m9 5 7 7-7 7"/>',
@@ -58,7 +62,12 @@ function mx_languages() {
     foreach ($languages as $language) { if (!empty($language['no_translation'])) { continue; } echo '<a lang="' . esc_attr($language['slug']) . '" hreflang="' . esc_attr($language['slug']) . '" href="' . esc_url($language['url']) . '"' . (!empty($language['current_lang']) ? ' aria-current="true"' : '') . '>' . esc_html(strtoupper($language['slug'])) . '</a>'; }
     echo '</nav>';
 }
-function mx_demo_badge($id = null) { if (get_post_meta($id ?: get_the_ID(), '_mxc_demo', true)) { echo '<span class="demo-badge">' . esc_html__('DEMO · Minh họa', 'mam-xanh') . '</span>'; } }
+function mx_demo_badge($id = null) {
+    $image_id = get_post_thumbnail_id($id ?: get_the_ID());
+    if ($image_id && get_post_meta($image_id, '_mxc_demo_asset', true)) {
+        echo '<span class="demo-badge">' . esc_html__('DEMO · Minh họa', 'mam-xanh') . '</span>';
+    }
+}
 function mx_featured_query($args = []) {
     // All products receive a default featured flag; LEFT JOIN also supports old/imported products without the flag.
     $filter = function ($clauses, $query) {
